@@ -1,0 +1,101 @@
+{
+  "origin": {
+    "id": "india",
+    "countryName": "India",
+    "cityLabel": "Kochi, Kerala (HQ)",
+    "isoCode": "IN",
+    "isoNumeric": "356",
+    "coordinates": [76.2673, 9.9312],
+    "flag": "🇮🇳",
+    "exportCategory": "Origin & Maritime Export Hub",
+    "exportCategories": [
+      "Food Exports",
+      "Global Sourcing",
+      "Cold-Chain Consolidation"
+    ],
+    "description": "Headquarters in Kochi, Kerala—coordinating agricultural sourcing, quality inspection, and container shipments worldwide."
+  },
+  "destinations": [
+    {
+      "id": "uk",
+      "countryName": "United Kingdom",
+      "isoCode": "GB",
+      "isoNumeric": "826",
+      "coordinates": [-1.5, 52.8],
+      "flag": "🇬🇧",
+      "status": "active",
+      "statusLabel": "Active Operations",
+      "exportCategory": "Food Exports & Retail Brands",
+      "exportCategories": [
+        "Taste n Pick Frozen Foods",
+        "Vanameya Spices & Pantry",
+        "Wholesale Retail Supply"
+      ],
+      "description": "Established international export & retail market presence."
+    },
+    {
+      "id": "canada",
+      "countryName": "Canada",
+      "isoCode": "CA",
+      "isoNumeric": "124",
+      "coordinates": [-96.0, 56.0],
+      "flag": "🇨🇦",
+      "status": "expansion",
+      "statusLabel": "Target Expansion",
+      "exportCategory": "Frozen Foods & Brand Growth",
+      "exportCategories": [
+        "Frozen Foods",
+        "Food Brands Distribution"
+      ],
+      "description": "Planned North American distribution & food brand growth."
+    },
+    {
+      "id": "australia",
+      "countryName": "Australia",
+      "isoCode": "AU",
+      "isoNumeric": "036",
+      "coordinates": [133.7751, -25.2744],
+      "flag": "🇦🇺",
+      "status": "expansion",
+      "statusLabel": "Target Expansion",
+      "exportCategory": "Frozen & Pantry Lines",
+      "exportCategories": [
+        "Frozen Specialties",
+        "Spices & Pantry Lines"
+      ],
+      "description": "Planned Oceania market entry for frozen & pantry lines."
+    },
+    {
+      "id": "usa",
+      "countryName": "United States",
+      "isoCode": "US",
+      "isoNumeric": "840",
+      "coordinates": [-95.7129, 37.0902],
+      "flag": "🇺🇸",
+      "status": "expansion",
+      "statusLabel": "Target Expansion",
+      "exportCategory": "Wholesale & Specialty Retail",
+      "exportCategories": [
+        "Wholesale Trade Partnerships",
+        "Specialty Retail Brands"
+      ],
+      "description": "Planned wholesale & specialty retail trade partnerships."
+    },
+    {
+      "id": "germany",
+      "countryName": "Germany",
+      "isoCode": "DE",
+      "isoNumeric": "276",
+      "coordinates": [10.4515, 51.1657],
+      "flag": "🇩🇪",
+      "status": "expansion",
+      "statusLabel": "Target Expansion",
+      "exportCategory": "EU Sourcing & Export Development",
+      "exportCategories": [
+        "European Union Sourcing",
+        "Export Market Development"
+      ],
+      "description": "Planned European Union sourcing & export development."
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "isGeneratingComponents": false,
+  "designMd": "---\nname: \"Meral Sovereign Harvest\"\ndescription: \"A prestigious, trustworthy B2B international food export design system balancing agricultural authenticity with global trade competence.\"\n---\n\n## Overview\n\nMeral Exports & Imports Pvt. Ltd. is an international food export and import house headquartered in Kochi, Kerala, India, connecting quality Indian products with global markets. The brand presence conveys unwavering trade credibility, pristine food provenance, and uncompromising supply-chain discipline.\n\nThe visual direction unites **Editorial Prestige** with **Corporate Precision** in the **Spice Coast & Terracotta** palette, harmonized with the Meral logo green:\n- Deep Kerala Forest (`#00391C`) and Meral Logo Emerald (`#1D6C3F`) ground the identity in natural botanical heritage.\n- Roasted Terracotta (`#A64B2A`) and Warm Apricot (`#F0C4A8`) provide earthy spice-trade accentuation for calls to action and dark-surface highlights.\n- Warm Alabaster (`#FAF7F2`), Stone (`#F0EAE1`), and Espresso Charcoal (`#1D1B1A`) maintain high-contrast editorial legibility.\n- Elegant editorial serif headlines (**Cormorant Garamond**) communicate heritage and authority, paired with clean, modern sans-serif body and navigation typography (**Manrope**).\n\n---\n\n## Colors\n\nThe **Spice Coast & Terracotta** palette pairs Deep Kerala Forest (`#00391C`) and Meral Logo Emerald (`#1D6C3F`) with Roasted Terracotta (`#A64B2A`), Warm Apricot (`#F0C4A8`), Warm Alabaster (`#FAF7F2`), and Espresso Charcoal (`#1D1B1A`).\n\n- **Primary (`#00391C`):** Deep Kerala Forest for primary headings, actions, and dark architectural sections.\n- **Secondary (`#1D6C3F`):** Meral Logo Emerald for eyebrows, interactive states, and botanical highlights.\n- **Accent (`#A64B2A`):** Roasted Terracotta for signature CTAs and trade route highlights (`on-accent: #FFFFFF`).\n- **Gold Light (`#F0C4A8`):** Warm Apricot for high-contrast highlights on dark forest surfaces.\n- **Surface (`#FAF7F2`):** Warm Alabaster for spacious, tactile public surfaces.\n\n```yaml\ncolors:\n  accent: \"#A64B2A\"\n  on-accent: \"#FFFFFF\"\n  forest-deep: \"#00391C\"\n  on-forest-deep: \"#FAF7F2\"\n  gold-light: \"#F0C4A8\"\n  gold-muted: \"#E8DDD0\"\n  white: \"#FFFFFF\"\n  charcoal: \"#1D1B1A\"\n  slate-muted: \"#5E5751\"\n  border-subtle: \"#E2D9CE\"\n  light:\n    primary: \"#00391C\"\n    on-primary: \"#FFFFFF\"\n    secondary: \"#1D6C3F\"\n    on-secondary: \"#FFFFFF\"\n    surface: \"#FAF7F2\"\n    on-surface: \"#1D1B1A\"\n    surface-container: \"#F0EAE1\"\n    surface-container-low: \"#F5F0E8\"\n    surface-container-high: \"#E6DFD5\"\n    outline: \"#5E5751\"\n    outline-variant: \"#E2D9CE\"\n  dark:\n    primary: \"#8AD7A1\"\n    on-primary: \"#00391C\"\n    secondary: \"#F0C4A8\"\n    on-secondary: \"#00391C\"\n    surface: \"#00210E\"\n    on-surface: \"#FAF7F2\"\n    surface-container: \"#00391C\"\n    surface-container-low: \"#002C15\"\n    surface-container-high: \"#0D4A29\"\n    outline: \"#A3ACA4\"\n    outline-variant: \"#1D6C3F\"\n```\n\n---\n\n## Typography\n\nA distinguished dual-font system combines **Cormorant Garamond** for high-impact editorial display titles, hero statements, and section headings with **Manrope** for navigation, body paragraphs, product categories, and buttons.\n\n```yaml\ntypography:\n  display-xl:\n    fontFamily: \"Cormorant Garamond\"\n    fontSize: 64px\n    fontWeight: 600\n    lineHeight: 70px\n    letterSpacing: -0.5px\n  display-xl-mobile:\n    fontFamily: \"Cormorant Garamond\"\n    fontSize: 32px\n    fontWeight: 600\n    lineHeight: 38px\n    letterSpacing: -0.25px\n  display-lg:\n    fontFamily: \"Cormorant Garamond\"\n    fontSize: 48px\n    fontWeight: 600\n    lineHeight: 54px\n    letterSpacing: -0.4px\n  display-lg-mobile:\n    fontFamily: \"Cormorant Garamond\"\n    fontSize: 32px\n    fontWeight: 600\n    lineHeight: 38px\n    letterSpacing: -0.2px\n  display-md:\n    fontFamily: \"Cormorant Garamond\"\n    fontSize: 38px\n    fontWeight: 600\n    lineHeight: 44px\n    letterSpacing: -0.2px\n  display-md-mobile:\n    fontFamily: \"Cormorant Garamond\"\n    fontSize: 28px\n    fontWeight: 600\n    lineHeight: 34px\n    letterSpacing: 0px\n  headline-lg:\n    fontFamily: \"Cormorant Garamond\"\n    fontSize: 30px\n    fontWeight: 600\n    lineHeight: 36px\n    letterSpacing: 0px\n  headline-md:\n    fontFamily: \"Manrope\"\n    fontSize: 22px\n    fontWeight: 600\n    lineHeight: 30px\n    letterSpacing: 0px\n  title-lg:\n    fontFamily: \"Manrope\"\n    fontSize: 18px\n    fontWeight: 600\n    lineHeight: 26px\n    letterSpacing: 0px\n  title-md:\n    fontFamily: \"Manrope\"\n    fontSize: 16px\n    fontWeight: 600\n    lineHeight: 22px\n    letterSpacing: 0.1px\n  body-lg:\n    fontFamily: \"Manrope\"\n    fontSize: 18px\n    fontWeight: 400\n    lineHeight: 28px\n    letterSpacing: 0px\n  body-md:\n    fontFamily: \"Manrope\"\n    fontSize: 15px\n    fontWeight: 400\n    lineHeight: 24px\n    letterSpacing: 0px\n  body-sm:\n    fontFamily: \"Manrope\"\n    fontSize: 13px\n    fontWeight: 400\n    lineHeight: 20px\n    letterSpacing: 0.1px\n  label-lg:\n    fontFamily: \"Manrope\"\n    fontSize: 14px\n    fontWeight: 600\n    lineHeight: 20px\n    letterSpacing: 0.4px\n  label-md:\n    fontFamily: \"Manrope\"\n    fontSize: 12px\n    fontWeight: 600\n    lineHeight: 16px\n    letterSpacing: 0.8px\n  label-sm:\n    fontFamily: \"Manrope\"\n    fontSize: 11px\n    fontWeight: 600\n    lineHeight: 14px\n    letterSpacing: 1.2px\n```\n\n---\n\n## Layout & Spacing\n\nPublic pages deploy a spacious, editorial 12-column grid capped at `1320px` max width with generous `24px\u201332px` gutters and `96px` vertical section rhythm. Avoid excessive rounded cards, crowded layouts, or unnecessary borders.\n\n```yaml\nspacing:\n  gutter-xs: 4px\n  gutter-sm: 8px\n  gutter-md: 16px\n  gutter-lg: 24px\n  gutter-xl: 32px\n  section-sm: 48px\n  section-md: 72px\n  section-lg: 96px\n  page-margin: 32px\n```\n\n---\n\n## Elevation & Depth\n\nVisual hierarchy is communicated through generous whitespace, subtle tonal surface step-downs (`light-surface` to `light-surface-container-low` and `white`), and restrained hairlines (`border-subtle`). Avoid heavy drop shadows, neon glows, or unnecessary gradients.\n\n---\n\n## Shapes\n\nShapes are architectural and restrained: crisp rectangles with minimal corner rounding (`2px`\u2013`6px`) for editorial photography, buttons, and structured containers. Avoid overly pill-heavy or bubbly rounded cards.\n\n```yaml\nrounded:\n  sm: 2px\n  DEFAULT: 4px\n  md: 6px\n  lg: 8px\n  xl: 12px\n  full: 9999px\n```\n\n---\n\n## Motion & Micro-interaction\n\nMicro-interactions feel calm, measured, and editorial. Hover transitions utilize smooth ease-out curves (200ms\u2013350ms) for subtle image scale, link underlines, and button fills. `prefers-reduced-motion` is strictly respected.\n\n```yaml\nmotion:\n  state-change:\n    duration: 200ms\n    delay: 0ms\n    timingFunction: ease-out\n  surface-enter:\n    duration: 350ms\n    delay: 0ms\n    timingFunction: cubic-bezier(0.16, 1, 0.3, 1)\n  surface-exit:\n    duration: 150ms\n    delay: 0ms\n    timingFunction: cubic-bezier(0.4, 0, 1, 1)\n```\n\n---\n\n## Voice & Content Strategy\n\n- **Tone of Voice:** Authoritative, transparent, international, and understated. Speak directly to global procurement officers, distributors, and retail partners.\n- **Terminology:** Use authentic trade and food-export terms without fabricating certifications, years of experience, production capacities, or numerical statistics.\n- **Action Labels:** Clear, outcome-oriented phrases: `Explore Our Business`, `Partner With Us`, `Let's Connect`, `Start a Conversation`, `Explore More`.\n\n## Components\n\nComponent implementations live as individual HTML sticker sheet files in\n`components/`. Each file contains the canonical, styled HTML components with\n`<!-- COMPONENT: name -->` comment markers. Read each file before use.\n\n- **Button** \u2192 `@components/button.html` \u2014 `button-primary`, `button-icon`, `button-with-icon`\n- **Card** \u2192 `@components/card.html` \u2014 `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`\n- **Tabs** \u2192 `@components/tabs.html` \u2014 `tabs-horizontal`, `tabs-with-icon`\n",
+  "identity": {
+    "name": "Meral Sovereign Harvest",
+    "description": "Meral Exports & Imports Pvt. Ltd. is an international food export and import house headquartered in Kochi, Kerala, India, connecting quality Indian products with global markets. The brand presence conveys unwavering trade credibility, pristine food provenance, and uncompromising supply-chain discipline.\n\nThe visual direction unites **Editorial Prestige** with **Corporate Precision** in the **Spice Coast & Terracotta** palette, harmonized with the Meral logo green:\n- Deep Kerala Forest (`#00391C`) and Meral Logo Emerald (`#1D6C3F`) ground the identity in natural botanical heritage.\n- Roasted Terracotta (`#A64B2A`) and Warm Apricot (`#F0C4A8`) provide earthy spice-trade accentuation for calls to action and dark-surface highlights.\n- Warm Alabaster (`#FAF7F2`), Stone (`#F0EAE1`), and Espresso Charcoal (`#1D1B1A`) maintain high-contrast editorial legibility.\n- Elegant editorial serif headlines (**Cormorant Garamond**) communicate heritage and authority, paired with clean, modern sans-serif body and navigation typography (**Manrope**).\n\n---",
+    "voice": "- **Tone of Voice:** Authoritative, transparent, international, and understated. Speak directly to global procurement officers, distributors, and retail partners.\n- **Terminology:** Use authentic trade and food-export terms without fabricating certifications, years of experience, production capacities, or numerical statistics.\n- **Action Labels:** Clear, outcome-oriented phrases: `Explore Our Business`, `Partner With Us`, `Let's Connect`, `Start a Conversation`, `Explore More`.",
+    "statement": "A prestigious, trustworthy B2B international food export design system balancing agricultural authenticity with global trade competence."
+  },
+  "version": 1,
+  "components": [
+    {
+      "filePath": "components/button.html",
+      "variants": [
+        {
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: button-primary -->\n      <button\n        data-component-id=\"button-primary\"\n        data-component-type=\"button\"\n        data-component-variant=\"primary\"\n        type=\"button\"\n        class=\"inline-flex items-center justify-center px-6 py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-accent\"\n      >\n        <span data-design-text-token=\"label-lg\">Explore Our Business</span>\n      </button>\n\n      <!-- COMPONENT: button-accent -->\n      <button\n        data-component-id=\"button-accent\"\n        data-component-type=\"button\"\n        data-component-variant=\"secondary\"\n        type=\"button\"\n        class=\"inline-flex items-center justify-center px-6 py-3 rounded-sm bg-accent text-on-accent font-label text-label-lg hover:bg-gold-light transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary\"\n      >\n        <span data-design-text-token=\"label-lg\">Let's Connect</span>\n      </button>\n    </div>",
+          "name": "Primary"
+        },
+        {
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: button-icon -->\n      <button\n        data-component-id=\"button-icon\"\n        data-component-type=\"button\"\n        data-component-variant=\"icon\"\n        type=\"button\"\n        aria-label=\"Close dialog\"\n        class=\"inline-flex items-center justify-center w-10 h-10 rounded-sm border border-border-subtle bg-white text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-accent\"\n      >\n        <span class=\"material-symbols-outlined text-title-lg\" aria-hidden=\"true\">close</span>\n      </button>\n    </div>",
+          "name": "Icon"
+        },
+        {
+          "name": "With Icon",
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: button-with-icon -->\n      <button\n        data-component-id=\"button-with-icon\"\n        data-component-type=\"button\"\n        data-component-variant=\"with-icon\"\n        type=\"button\"\n        class=\"inline-flex items-center gap-2 px-6 py-3 rounded-sm border border-light-primary text-light-primary font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-accent\"\n      >\n        <span data-design-text-token=\"label-lg\">Partner With Us</span>\n        <span class=\"material-symbols-outlined text-title-md\" aria-hidden=\"true\">arrow_forward</span>\n      </button>\n    </div>"
+        }
+      ],
+      "name": "Button",
+      "category": "Actions",
+      "id": "button"
+    },
+    {
+      "id": "card",
+      "category": "Containment",
+      "name": "Card",
+      "variants": [
+        {
+          "html": "<div class=\"grid grid-cols-2 gap-6\">\n      <!-- COMPONENT: card-elevated -->\n      <article\n        data-component-id=\"card-elevated\"\n        data-component-type=\"card\"\n        data-component-variant=\"elevated\"\n        class=\"group bg-white rounded-sm overflow-hidden border border-border-subtle flex flex-col\"\n      >\n        <div class=\"overflow-hidden aspect-[4/3] bg-light-surface-container\">\n          <img src=\"../images/prod_malabar_porotta.jpg\" alt=\"Malabar Porotta\" class=\"w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter\" />\n        </div>\n        <div class=\"p-6 flex flex-col gap-2\">\n          <span class=\"font-label text-label-sm uppercase text-accent\" data-design-text-token=\"label-sm\">Taste n Pick \u00b7 Frozen</span>\n          <h3 class=\"font-headline text-headline-lg text-light-primary\" data-design-text-token=\"headline-lg\">Malabar Porotta</h3>\n          <p class=\"font-body text-body-sm text-slate-muted text-pretty\" data-design-text-token=\"body-sm\">Authentic flaky layered flatbread crafted for international retail and foodservice distribution.</p>\n        </div>\n      </article>\n    </div>",
+          "name": "Elevated"
+        },
+        {
+          "html": "<div class=\"grid grid-cols-2 gap-6\">\n      <!-- COMPONENT: card-action -->\n      <article\n        data-component-id=\"card-action\"\n        data-component-type=\"card\"\n        data-component-variant=\"action\"\n        class=\"group bg-white rounded-sm overflow-hidden border border-border-subtle flex flex-col justify-between\"\n      >\n        <div class=\"overflow-hidden aspect-[4/3] bg-light-surface-container\">\n          <img src=\"../images/biz_food_exports.jpg\" alt=\"Food Exports\" class=\"w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter\" />\n        </div>\n        <div class=\"p-6 flex flex-col gap-3 flex-1 justify-between\">\n          <div class=\"flex flex-col gap-2\">\n            <h3 class=\"font-headline text-headline-lg text-light-primary\" data-design-text-token=\"headline-lg\">Food Exports</h3>\n            <p class=\"font-body text-body-md text-slate-muted text-pretty\" data-design-text-token=\"body-md\">Supplying export-grade Indian agricultural produce, spices, and frozen foods to global buyers.</p>\n          </div>\n          <footer class=\"pt-2\">\n            <a href=\"#contact\" class=\"inline-flex items-center gap-2 font-label text-label-lg text-light-primary hover:text-accent transition-colors duration-state-change\">\n              <span data-design-text-token=\"label-lg\">Explore More</span>\n              <span class=\"material-symbols-outlined text-title-md\" aria-hidden=\"true\">arrow_forward</span>\n            </a>\n          </footer>\n        </div>\n      </article>\n    </div>",
+          "name": "Action"
+        },
+        {
+          "html": "<div class=\"grid grid-cols-2 gap-6\">\n      <!-- COMPONENT: card-interactive -->\n      <a\n        href=\"#brands\"\n        data-component-id=\"card-interactive\"\n        data-component-type=\"card\"\n        data-component-variant=\"interactive\"\n        class=\"group bg-light-surface-container-low rounded-sm overflow-hidden border border-border-subtle p-6 flex flex-col gap-3 hover:border-accent transition-colors duration-state-change\"\n      >\n        <header class=\"flex items-center justify-between\">\n          <h3 class=\"font-headline text-headline-lg text-light-primary\" data-design-text-token=\"headline-lg\">Taste n Pick</h3>\n          <span class=\"material-symbols-outlined text-light-primary group-hover:translate-x-1 transition-transform duration-state-change\" aria-hidden=\"true\">arrow_forward</span>\n        </header>\n        <p class=\"font-body text-body-md text-slate-muted\" data-design-text-token=\"body-md\">Authentic Indian frozen convenience foods tailored for international households.</p>\n      </a>\n\n      <!-- COMPONENT: card-interactive-2 -->\n      <div\n        role=\"button\"\n        tabindex=\"0\"\n        data-component-id=\"card-interactive-2\"\n        data-component-type=\"card\"\n        data-component-variant=\"interactive\"\n        class=\"bg-light-surface-container-low rounded-sm border border-border-subtle p-6 flex flex-col gap-2 hover:border-accent transition-colors duration-state-change cursor-pointer\"\n      >\n        <header>\n          <h3 class=\"font-headline text-headline-lg text-light-primary\" data-design-text-token=\"headline-lg\">United Kingdom</h3>\n          <p class=\"font-label text-label-sm uppercase text-accent\" data-design-text-token=\"label-sm\">Active Market</p>\n        </header>\n        <p class=\"font-body text-body-sm text-slate-muted\" data-design-text-token=\"body-sm\">Established international distribution and retail presence.</p>\n      </div>\n    </div>",
+          "name": "Interactive"
+        }
+      ],
+      "filePath": "components/card.html"
+    },
+    {
+      "name": "Tabs",
+      "filePath": "components/tabs.html",
+      "category": "Navigation",
+      "id": "tabs",
+      "variants": [
+        {
+          "name": "Horizontal",
+          "html": "<div class=\"w-full\">\n      <!-- COMPONENT: tabs-horizontal -->\n      <div\n        data-component-id=\"tabs-horizontal\"\n        data-component-type=\"tabs\"\n        data-component-variant=\"horizontal\"\n      >\n        <div role=\"tablist\" aria-label=\"Product categories\" class=\"flex flex-wrap items-center gap-6 border-b border-border-subtle\">\n          <button\n            role=\"tab\"\n            id=\"tab-all\"\n            aria-selected=\"true\"\n            aria-controls=\"panel-all\"\n            tabindex=\"0\"\n            class=\"pb-3 border-b-2 border-light-primary text-light-primary font-label text-label-lg transition-colors duration-state-change\"\n          >\n            <span data-design-text-token=\"label-lg\">All Products</span>\n          </button>\n          <button\n            role=\"tab\"\n            id=\"tab-frozen\"\n            aria-selected=\"false\"\n            aria-controls=\"panel-frozen\"\n            tabindex=\"-1\"\n            class=\"pb-3 border-b-2 border-transparent text-slate-muted hover:text-light-primary font-label text-label-lg transition-colors duration-state-change\"\n          >\n            <span data-design-text-token=\"label-lg\">Frozen Foods</span>\n          </button>\n          <button\n            role=\"tab\"\n            id=\"tab-spices\"\n            aria-selected=\"false\"\n            aria-controls=\"panel-spices\"\n            tabindex=\"-1\"\n            class=\"pb-3 border-b-2 border-transparent text-slate-muted hover:text-light-primary font-label text-label-lg transition-colors duration-state-change\"\n          >\n            <span data-design-text-token=\"label-lg\">Spices &amp; Produce</span>\n          </button>\n        </div>\n\n        <div\n          role=\"tabpanel\"\n          id=\"panel-all\"\n          aria-labelledby=\"tab-all\"\n          tabindex=\"0\"\n          class=\"pt-6\"\n        >\n          <p class=\"text-body-md text-slate-muted\">Selected category product grid renders here.</p>\n        </div>\n      </div>\n    </div>"
+        },
+        {
+          "html": "<div class=\"w-full\">\n      <!-- COMPONENT: tabs-with-icon -->\n      <div\n        data-component-id=\"tabs-with-icon\"\n        data-component-type=\"tabs\"\n        data-component-variant=\"with-icon\"\n      >\n        <div role=\"tablist\" aria-label=\"Trade regions\" class=\"flex flex-wrap items-center gap-4\">\n          <button\n            role=\"tab\"\n            id=\"tab-active-markets\"\n            aria-selected=\"true\"\n            aria-controls=\"panel-active-markets\"\n            tabindex=\"0\"\n            class=\"inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg\"\n          >\n            <span class=\"material-symbols-outlined text-title-md\" aria-hidden=\"true\">public</span>\n            <span data-design-text-token=\"label-lg\">Active Markets</span>\n          </button>\n          <button\n            role=\"tab\"\n            id=\"tab-expansion-markets\"\n            aria-selected=\"false\"\n            aria-controls=\"panel-expansion-markets\"\n            tabindex=\"-1\"\n            class=\"inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-border-subtle text-slate-muted hover:text-light-primary font-label text-label-lg\"\n          >\n            <span class=\"material-symbols-outlined text-title-md\" aria-hidden=\"true\">trending_up</span>\n            <span data-design-text-token=\"label-lg\">Target Expansion</span>\n          </button>\n        </div>\n\n        <div\n          role=\"tabpanel\"\n          id=\"panel-active-markets\"\n          aria-labelledby=\"tab-active-markets\"\n          tabindex=\"0\"\n          class=\"pt-4\"\n        >\n          <p class=\"text-body-md text-slate-muted\">Market details render here.</p>\n        </div>\n      </div>\n    </div>",
+          "name": "With Icon"
+        }
+      ]
+    }
+  ],
+  "tokens": {
+    "spacing": [
+      {
+        "value": "24px",
+        "name": "gutter-lg",
+        "id": "gutter-lg"
+      },
+      {
+        "name": "gutter-md",
+        "id": "gutter-md",
+        "value": "16px"
+      },
+      {
+        "id": "gutter-sm",
+        "value": "8px",
+        "name": "gutter-sm"
+      },
+      {
+        "value": "32px",
+        "id": "gutter-xl",
+        "name": "gutter-xl"
+      },
+      {
+        "id": "gutter-xs",
+        "value": "4px",
+        "name": "gutter-xs"
+      },
+      {
+        "name": "page-margin",
+        "value": "32px",
+        "id": "page-margin"
+      },
+      {
+        "value": "96px",
+        "name": "section-lg",
+        "id": "section-lg"
+      },
+      {
+        "value": "72px",
+        "id": "section-md",
+        "name": "section-md"
+      },
+      {
+        "name": "section-sm",
+        "value": "48px",
+        "id": "section-sm"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Outline",
+        "tones": [
+          "#5E5751",
+          "#A3ACA4"
+        ],
+        "id": "outline",
+        "role": "outline",
+        "value": "#A3ACA4"
+      },
+      {
+        "id": "outline-variant",
+        "role": "outline-variant",
+        "value": "#1D6C3F",
+        "name": "Outline Variant",
+        "tones": [
+          "#E2D9CE",
+          "#1D6C3F"
+        ]
+      },
+      {
+        "tones": [
+          "#00391C",
+          "#8AD7A1"
+        ],
+        "foreground": "#00391C",
+        "value": "#8AD7A1",
+        "role": "primary",
+        "id": "primary",
+        "name": "Primary"
+      },
+      {
+        "tones": [
+          "#1D6C3F",
+          "#F0C4A8"
+        ],
+        "foreground": "#00391C",
+        "name": "Secondary",
+        "value": "#F0C4A8",
+        "role": "secondary",
+        "id": "secondary"
+      },
+      {
+        "value": "#00210E",
+        "id": "surface",
+        "tones": [
+          "#FAF7F2",
+          "#00210E"
+        ],
+        "foreground": "#FAF7F2",
+        "role": "surface",
+        "name": "Surface"
+      },
+      {
+        "name": "Surface Container",
+        "role": "surface-container",
+        "value": "#00391C",
+        "id": "surface-container",
+        "tones": [
+          "#F0EAE1",
+          "#00391C"
+        ]
+      },
+      {
+        "name": "Surface Container High",
+        "role": "surface-container-high",
+        "value": "#0D4A29",
+        "tones": [
+          "#E6DFD5",
+          "#0D4A29"
+        ],
+        "id": "surface-container-high"
+      },
+      {
+        "role": "surface-container-low",
+        "value": "#002C15",
+        "name": "Surface Container Low",
+        "id": "surface-container-low",
+        "tones": [
+          "#F5F0E8",
+          "#002C15"
+        ]
+      },
+      {
+        "value": "#A64B2A",
+        "name": "Accent",
+        "foreground": "#FFFFFF",
+        "id": "accent",
+        "role": "accent"
+      },
+      {
+        "role": "border-subtle",
+        "value": "#E2D9CE",
+        "id": "border-subtle",
+        "name": "Border Subtle"
+      },
+      {
+        "role": "charcoal",
+        "value": "#1D1B1A",
+        "id": "charcoal",
+        "name": "Charcoal"
+      },
+      {
+        "id": "forest-deep",
+        "value": "#00391C",
+        "name": "Forest Deep",
+        "foreground": "#FAF7F2",
+        "role": "forest-deep"
+      },
+      {
+        "role": "gold-light",
+        "id": "gold-light",
+        "value": "#F0C4A8",
+        "name": "Gold Light"
+      },
+      {
+        "name": "Gold Muted",
+        "value": "#E8DDD0",
+        "id": "gold-muted",
+        "role": "gold-muted"
+      },
+      {
+        "id": "slate-muted",
+        "name": "Slate Muted",
+        "role": "slate-muted",
+        "value": "#5E5751"
+      },
+      {
+        "role": "white",
+        "value": "#FFFFFF",
+        "name": "White",
+        "id": "white"
+      }
+    ],
+    "type": [
+      {
+        "lineHeight": "28px",
+        "weight": 400,
+        "id": "body-lg",
+        "letterSpacing": "0px",
+        "family": "Manrope",
+        "name": "Body LG",
+        "size": "18px"
+      },
+      {
+        "id": "body-md",
+        "family": "Manrope",
+        "letterSpacing": "0px",
+        "size": "15px",
+        "lineHeight": "24px",
+        "weight": 400,
+        "name": "Body MD"
+      },
+      {
+        "id": "body-sm",
+        "size": "13px",
+        "family": "Manrope",
+        "letterSpacing": "0.1px",
+        "lineHeight": "20px",
+        "name": "Body SM",
+        "weight": 400
+      },
+      {
+        "id": "display-lg",
+        "name": "Display LG",
+        "letterSpacing": "-0.4px",
+        "size": "48px",
+        "family": "Cormorant Garamond",
+        "lineHeight": "54px",
+        "weight": 600
+      },
+      {
+        "letterSpacing": "-0.2px",
+        "family": "Cormorant Garamond",
+        "lineHeight": "44px",
+        "name": "Display MD",
+        "id": "display-md",
+        "weight": 600,
+        "size": "38px"
+      },
+      {
+        "letterSpacing": "-0.5px",
+        "id": "display-xl",
+        "family": "Cormorant Garamond",
+        "size": "64px",
+        "lineHeight": "70px",
+        "weight": 600,
+        "name": "Display XL"
+      },
+      {
+        "weight": 600,
+        "lineHeight": "36px",
+        "family": "Cormorant Garamond",
+        "id": "headline-lg",
+        "name": "Headline LG",
+        "size": "30px",
+        "letterSpacing": "0px"
+      },
+      {
+        "id": "headline-md",
+        "size": "22px",
+        "family": "Manrope",
+        "name": "Headline MD",
+        "lineHeight": "30px",
+        "letterSpacing": "0px",
+        "weight": 600
+      },
+      {
+        "name": "Label LG",
+        "weight": 600,
+        "size": "14px",
+        "letterSpacing": "0.4px",
+        "id": "label-lg",
+        "family": "Manrope",
+        "lineHeight": "20px"
+      },
+      {
+        "weight": 600,
+        "letterSpacing": "0.8px",
+        "size": "12px",
+        "id": "label-md",
+        "lineHeight": "16px",
+        "family": "Manrope",
+        "name": "Label MD"
+      },
+      {
+        "family": "Manrope",
+        "name": "Label SM",
+        "letterSpacing": "1.2px",
+        "id": "label-sm",
+        "size": "11px",
+        "weight": 600,
+        "lineHeight": "14px"
+      },
+      {
+        "letterSpacing": "0px",
+        "size": "18px",
+        "family": "Manrope",
+        "name": "Title LG",
+        "id": "title-lg",
+        "lineHeight": "26px",
+        "weight": 600
+      },
+      {
+        "lineHeight": "22px",
+        "size": "16px",
+        "family": "Manrope",
+        "name": "Title MD",
+        "letterSpacing": "0.1px",
+        "weight": 600,
+        "id": "title-md"
+      }
+    ],
+    "surface": {
+      "light": {
+        "background": "#FAF7F2",
+        "onSurface": "#1D1B1A",
+        "outline": "#E2D9CE",
+        "surface": "#F0EAE1",
+        "foreground": "#1D1B1A"
+      },
+      "dark": {
+        "onSurface": "#FAF7F2",
+        "foreground": "#FAF7F2",
+        "background": "#00210E",
+        "outline": "#1D6C3F",
+        "surface": "#00391C"
+      }
+    },
+    "radius": [
+      {
+        "value": "4px",
+        "id": "DEFAULT",
+        "name": "DEFAULT"
+      },
+      {
+        "value": "9999px",
+        "id": "full",
+        "name": "full"
+      },
+      {
+        "name": "lg",
+        "value": "8px",
+        "id": "lg"
+      },
+      {
+        "name": "md",
+        "id": "md",
+        "value": "6px"
+      },
+      {
+        "id": "sm",
+        "value": "2px",
+        "name": "sm"
+      },
+      {
+        "value": "12px",
+        "id": "xl",
+        "name": "xl"
+      }
+    ]
+  },
+  "source": "harness"
+}
