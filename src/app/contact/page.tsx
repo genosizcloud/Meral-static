@@ -120,21 +120,15 @@ export default function ContactPage() {
                 >
                   Submit an RFQ
                 </ScrollToRfqButton>
-                <Button
-                  href={`mailto:${SITE_CONFIG.emails.general}`}
-                  variant="outline-light"
-                  withArrow
-                >
-                  Email Our Trade Desk
-                </Button>
                 <a
                   href={buildWhatsAppHref()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-md bg-[#1E8E5A] hover:bg-[#166E45] text-white font-label text-label-lg transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  aria-label="Chat on WhatsApp"
+                  title="Chat on WhatsApp"
+                  className="inline-flex items-center justify-center w-[46px] h-[46px] rounded-md bg-[#1E8E5A] hover:bg-[#166E45] text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                  <span>WhatsApp ({SITE_CONFIG.whatsapp.display})</span>
+                  <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 </a>
               </div>
             </div>
