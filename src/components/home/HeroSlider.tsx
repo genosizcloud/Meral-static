@@ -345,10 +345,10 @@ export function HeroSlider() {
       </div>
 
       {/* Desktop top breathing spacer */}
-      <div className="hidden lg:block relative z-10 h-12" aria-hidden="true" />
+      <div className="hidden lg:block relative z-10 h-20" aria-hidden="true" />
 
-      {/* Main Left-Aligned Editorial Content — sits right at the TOP on mobile */}
-      <Container className="relative z-10 pt-7 pb-5 sm:pt-10 sm:pb-6 lg:py-14 lg:my-auto">
+      {/* Main Left-Aligned Editorial Content — sits right below fixed header on mobile */}
+      <Container className="relative z-10 pt-24 pb-5 sm:pt-28 sm:pb-6 lg:py-14 lg:my-auto">
         <div className="max-w-xl lg:max-w-[580px] min-h-[215px] sm:min-h-[245px] lg:min-h-[300px] flex flex-col justify-start lg:justify-center">
           <AnimatePresence mode="wait">
             <motion.div

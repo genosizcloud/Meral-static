@@ -94,7 +94,7 @@ export default function ContactPage() {
       {/* SECTION 1 — HERO SECTION */}
       <section className="relative overflow-hidden text-on-forest-deep border-b border-dark-outline-variant">
         <ShaderArt
-          className="relative py-16 sm:py-20 lg:py-24"
+          className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
           colors={{ base: "#00391C", accent: "#A64B2A", ink: "#F0C4A8" }}
           intensity={0.45}
           scale={1.2}

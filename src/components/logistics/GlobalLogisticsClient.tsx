@@ -56,7 +56,7 @@ export function GlobalLogisticsClient({
           aria-hidden="true"
         />
 
-        <Container className="relative z-10 py-20 lg:py-28">
+        <Container className="relative z-10 pt-28 pb-20 lg:pt-32 lg:pb-28">
           <div className="max-w-2xl flex flex-col gap-6">
             <p className="font-label text-label-md uppercase tracking-widest text-peach-light">
               GLOBAL LOGISTICS &amp; SHIPPING

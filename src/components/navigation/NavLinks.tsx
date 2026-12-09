@@ -133,7 +133,7 @@ export function MobileNavLinks({ onNavigate }: MobileNavLinksProps) {
     <nav
       id="mobile-nav-drawer"
       aria-label="Mobile Navigation"
-      className="lg:hidden bg-light-surface border-t border-border-subtle px-5 py-5 flex flex-col gap-3"
+      className="lg:hidden relative z-10 border-t border-white/60 px-4 py-4 flex flex-col gap-3"
     >
       <div className="flex items-center justify-between">
         <span className="font-label text-label-sm uppercase tracking-[0.14em] text-slate-muted">
@@ -145,7 +145,7 @@ export function MobileNavLinks({ onNavigate }: MobileNavLinksProps) {
             aria-label="Previous navigation item"
             disabled={selectedIndex === 0}
             onClick={() => stepIndex(-1)}
-            className="w-7 h-7 rounded-full border border-border-subtle bg-light-surface-container flex items-center justify-center text-light-primary disabled:opacity-35 transition-opacity"
+            className="w-7 h-7 rounded-full border border-white/75 bg-white/60 flex items-center justify-center text-light-primary disabled:opacity-35 transition-opacity"
           >
             <ChevronUp className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -154,7 +154,7 @@ export function MobileNavLinks({ onNavigate }: MobileNavLinksProps) {
             aria-label="Next navigation item"
             disabled={selectedIndex === PRIMARY_NAV_ITEMS.length - 1}
             onClick={() => stepIndex(1)}
-            className="w-7 h-7 rounded-full border border-border-subtle bg-light-surface-container flex items-center justify-center text-light-primary disabled:opacity-35 transition-opacity"
+            className="w-7 h-7 rounded-full border border-white/75 bg-white/60 flex items-center justify-center text-light-primary disabled:opacity-35 transition-opacity"
           >
             <ChevronDown className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -166,11 +166,11 @@ export function MobileNavLinks({ onNavigate }: MobileNavLinksProps) {
         onTouchEnd={handleTouchEnd}
         onWheel={handleWheel}
         onKeyDown={handleKeyDown}
-        className="relative h-[190px] overflow-hidden select-none touch-pan-x"
+        className="picker-fade-mask relative h-[190px] overflow-hidden select-none touch-pan-x"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-2 top-[76px] h-[38px] rounded-full bg-light-surface-container border border-border-subtle shadow-[inset_0_1px_2px_rgba(29,27,26,0.04)]"
+          className="pointer-events-none absolute inset-x-2 top-[76px] h-[38px] rounded-full bg-white/65 border border-white/80 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
         />
 
         <div
@@ -204,15 +204,6 @@ export function MobileNavLinks({ onNavigate }: MobileNavLinksProps) {
             );
           })}
         </div>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-light-surface via-light-surface/80 to-transparent z-20"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-light-surface via-light-surface/80 to-transparent z-20"
-        />
       </div>
 
       <Link

@@ -44,7 +44,7 @@ export default async function AboutPage() {
           aria-hidden="true"
         />
 
-        <Container className="relative z-10 py-20 lg:py-24">
+        <Container className="relative z-10 pt-28 pb-20 lg:pt-32 lg:pb-24">
           <div className="max-w-3xl flex flex-col gap-6">
             <p className="font-label text-label-md uppercase tracking-widest text-peach-light">
               About Meral Group · Kochi, Kerala

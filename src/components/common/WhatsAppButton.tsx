@@ -30,12 +30,10 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Chat on WhatsApp (${SITE_CONFIG.whatsapp.display})`}
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#1E8E5A] hover:bg-[#166E45] text-white px-3.5 py-3 sm:px-5 sm:py-3.5 shadow-[0_12px_32px_-8px_rgba(0,57,28,0.45)] border border-white/25 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      title="Chat on WhatsApp"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#1E8E5A] hover:bg-[#166E45] text-white shadow-[0_12px_32px_-8px_rgba(0,57,28,0.45)] border border-white/25 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
-      <WhatsAppIcon className="w-5 h-5 shrink-0" />
-      <span className="hidden sm:inline font-label text-label-md tracking-wide">
-        WhatsApp
-      </span>
+      <WhatsAppIcon className="w-6 h-6 shrink-0" />
     </a>
   );
 }

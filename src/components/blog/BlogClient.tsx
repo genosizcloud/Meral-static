@@ -45,7 +45,7 @@ export function BlogClient({ posts }: BlogClientProps) {
       {/* SECTION 1 — EDITORIAL HEADER (#F5F0E8 + ShaderArt) */}
       <section className="relative overflow-hidden border-b border-border-subtle">
         <ShaderArt
-          className="relative py-16 lg:py-20"
+          className="relative pt-28 pb-16 lg:pt-32 lg:pb-20"
           colors={{ base: "#F5F0E8", accent: "#1D6C3F", ink: "#00391C" }}
           intensity={0.35}
           scale={1.4}

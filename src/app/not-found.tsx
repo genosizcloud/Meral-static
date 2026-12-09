@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="py-20 sm:py-28 bg-light-surface border-b border-border-subtle">
+    <section className="pt-32 pb-20 sm:pt-36 sm:pb-28 bg-light-surface border-b border-border-subtle">
       <Container className="max-w-2xl text-center flex flex-col items-center gap-6">
         <p className="font-label text-label-md uppercase tracking-widest text-accent">
           404 · Page Not Found

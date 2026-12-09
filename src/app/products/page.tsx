@@ -18,7 +18,7 @@ export default async function ProductsPage() {
   return (
     <>
       {/* SECTION 1 — EDITORIAL HERO (#FAF7F2) */}
-      <section className="py-16 lg:py-20 bg-light-surface border-b border-border-subtle">
+      <section className="pt-28 pb-16 lg:pt-32 lg:pb-20 bg-light-surface border-b border-border-subtle">
         <Container className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-2xl flex flex-col gap-4">
             <p className="font-label text-label-md uppercase tracking-widest text-light-secondary">

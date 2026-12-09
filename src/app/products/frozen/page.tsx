@@ -15,7 +15,7 @@ export default async function FrozenProductsPage() {
   const products = await contentService.getProducts("frozen");
 
   return (
-    <section className="py-16 lg:py-24 bg-light-surface-container border-b border-border-subtle">
+    <section className="pt-28 pb-16 lg:pt-32 lg:pb-24 bg-light-surface-container border-b border-border-subtle">
       <Container className="flex flex-col gap-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <SectionHeading

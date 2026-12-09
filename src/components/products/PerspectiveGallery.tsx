@@ -114,7 +114,7 @@ export function PerspectiveGallery() {
       className="relative border-b border-border-subtle overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
     >
       <ShaderArt
-        className="relative flex min-h-[76vh] lg:min-h-[84vh] w-full flex-col items-center justify-center px-5 sm:px-8 py-14 sm:py-16 text-light-on-surface"
+        className="relative flex min-h-[76vh] lg:min-h-[84vh] w-full flex-col items-center justify-center px-5 sm:px-8 pt-28 pb-14 sm:pt-32 sm:pb-16 text-light-on-surface"
         colors={{ base: "#FAF7F2", accent: "#1D6C3F", ink: "#00391C" }}
         intensity={0.4}
         scale={1.3}

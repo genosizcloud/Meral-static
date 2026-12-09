@@ -184,7 +184,7 @@ export function ProductUniverse({ products, brands }: ProductUniverseProps) {
   return (
     <>
       {/* SECTION 1 — EDITORIAL HEADER & 3D PRODUCT UNIVERSE */}
-      <section className="bg-light-surface border-b border-border-subtle py-10 sm:py-12 lg:py-16">
+      <section className="bg-light-surface border-b border-border-subtle pt-26 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-16">
         <Container className="flex flex-col gap-6 sm:gap-8">
           {/* Top Header & Primary Catalogue CTA */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

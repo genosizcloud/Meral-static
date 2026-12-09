@@ -275,7 +275,7 @@ export function SegmentedNav({
       aria-label={ariaLabel}
       data-slot="segmented-nav"
       className={cn(
-        "relative inline-flex items-center gap-0.5 p-1 rounded-full bg-light-surface-container border border-border-subtle shadow-[inset_0_1px_2px_rgba(29,27,26,0.04)]",
+        "liquid-glass-pill-track relative inline-flex items-center gap-0.5 p-1 rounded-full",
         className
       )}
     >

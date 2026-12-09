@@ -41,7 +41,7 @@ export default async function ProductDetailPage({
   }
 
   return (
-    <section className="py-14 lg:py-24 bg-light-surface border-b border-border-subtle">
+    <section className="pt-28 pb-14 lg:pt-32 lg:pb-24 bg-light-surface border-b border-border-subtle">
       <Container>
         <div className="bg-white rounded-card border border-border-subtle p-6 sm:p-10 shadow-[0_6px_24px_-8px_rgba(29,27,26,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-6">
