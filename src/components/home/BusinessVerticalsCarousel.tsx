@@ -15,12 +15,9 @@ import {
   motion,
   useInView,
   useMotionValue,
-  useMotionValueEvent,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
-  type MotionValue,
 } from "framer-motion";
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -41,19 +38,6 @@ interface VerticalCardContentProps {
   onActivate: () => void;
   wasDraggedRef: React.MutableRefObject<boolean>;
   prefersReducedMotion: boolean | null;
-}
-
-interface MobileStaircaseCardProps {
-  vertical: BusinessVertical;
-  idx: number;
-  isActive: boolean;
-  isExpanded: boolean;
-  onToggleExpand: () => void;
-  progress: MotionValue<number>;
-  prefersReducedMotion: boolean | null;
-  onActivate: () => void;
-  wasDraggedRef: React.MutableRefObject<boolean>;
-  cardRef: (el: HTMLDivElement | null) => void;
 }
 
 const EASE_LUXURY = [0.16, 1, 0.3, 1] as const;
@@ -266,77 +250,6 @@ function VerticalCardContent({
   );
 }
 
-/**
- * Mobile/Tablet card driven continuously by vertical scroll progress:
- * cards to the right sit lower like a staircase and climb into level focus as you scroll down.
- */
-function MobileStaircaseCard({
-  vertical,
-  idx,
-  isActive,
-  isExpanded,
-  onToggleExpand,
-  progress,
-  prefersReducedMotion,
-  onActivate,
-  wasDraggedRef,
-  cardRef,
-}: MobileStaircaseCardProps) {
-  const y = useTransform(progress, (p) => {
-    if (prefersReducedMotion) return 0;
-    const offset = idx - p;
-    if (offset >= 0) {
-      return Math.min(44, offset * 20);
-    }
-    return Math.max(-18, offset * 12);
-  });
-
-  const scale = useTransform(progress, (p) => {
-    if (prefersReducedMotion) return 1;
-    const absOffset = Math.abs(idx - p);
-    return Math.max(0.88, 1 - absOffset * 0.055);
-  });
-
-  const rotateY = useTransform(progress, (p) => {
-    if (prefersReducedMotion) return 0;
-    const offset = idx - p;
-    return Math.max(-6, Math.min(6, offset * -3.5));
-  });
-
-  const opacity = useTransform(progress, (p) => {
-    if (prefersReducedMotion) return 1;
-    const absOffset = Math.abs(idx - p);
-    return Math.max(0.65, 1 - absOffset * 0.16);
-  });
-
-  return (
-    <motion.div
-      ref={cardRef}
-      data-slot="vertical-mobile-card"
-      data-active={isActive}
-      style={{
-        y,
-        scale,
-        rotateY,
-        opacity,
-        transformStyle: "preserve-3d",
-      }}
-      className="w-[80%] sm:w-[62%] md:w-[54%] shrink-0 will-change-transform"
-    >
-      <VerticalCardContent
-        vertical={vertical}
-        isActive={isActive}
-        isExpanded={isExpanded}
-        onToggleExpand={onToggleExpand}
-        sizes="(max-width: 640px) 80vw, 56vw"
-        onActivate={onActivate}
-        wasDraggedRef={wasDraggedRef}
-        prefersReducedMotion={prefersReducedMotion}
-      />
-    </motion.div>
-  );
-}
-
 export function BusinessVerticalsCarousel({
   verticals,
 }: BusinessVerticalsCarouselProps) {
@@ -345,14 +258,9 @@ export function BusinessVerticalsCarousel({
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
-  const [maxMobileScroll, setMaxMobileScroll] = useState(0);
   const [isCompactViewport, setIsCompactViewport] = useState(false);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const mobileScrollStageRef = useRef<HTMLDivElement | null>(null);
-  const mobileViewportRef = useRef<HTMLDivElement | null>(null);
-  const mobileTrackRef = useRef<HTMLDivElement | null>(null);
-  const mobileCardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const pointerStartXRef = useRef<number | null>(null);
   const wasDraggedRef = useRef(false);
 
@@ -377,67 +285,14 @@ export function BusinessVerticalsCarousel({
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    target: mobileScrollStageRef,
-    offset: ["start start", "end end"],
-  });
-
-  const smoothScrollProgress = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 30,
-    mass: 0.45,
-  });
-
-  const rawCardProgress = useTransform(
-    prefersReducedMotion ? scrollYProgress : smoothScrollProgress,
-    [0, 1],
-    [0, Math.max(0, total - 1)]
-  );
-
-  const staticProgress = useMotionValue(0);
-  const mobileCardProgress = prefersReducedMotion ? staticProgress : rawCardProgress;
-
-  const mobileTrackX = useTransform(
-    mobileCardProgress,
-    [0, Math.max(1, total - 1)],
-    [0, -maxMobileScroll]
-  );
-
-  useMotionValueEvent(rawCardProgress, "change", (latest) => {
-    if (!isCompactViewport || prefersReducedMotion || total <= 1) return;
-    const rounded = Math.max(0, Math.min(total - 1, Math.round(latest)));
-    setActiveIndex((prev) => (prev !== rounded ? rounded : prev));
-  });
-
-  const scrollMobileToCard = useCallback(
-    (index: number) => {
-      const stage = mobileScrollStageRef.current;
-      if (!stage || total <= 1) return;
-      const stageTop = stage.getBoundingClientRect().top + window.scrollY;
-      const scrollableDistance = Math.max(0, stage.offsetHeight - window.innerHeight);
-      const ratio = index / (total - 1);
-      const targetY = stageTop + scrollableDistance * ratio;
-      window.scrollTo({
-        top: targetY,
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-      });
-    },
-    [prefersReducedMotion, total]
-  );
-
   const goToIndex = useCallback(
     (next: number, markManual = true) => {
       if (total === 0) return;
       if (markManual) setHasInteracted(true);
       const wrapped = ((next % total) + total) % total;
       setActiveIndex(wrapped);
-      staticProgress.set(wrapped);
-
-      if (isCompactViewport && !prefersReducedMotion) {
-        scrollMobileToCard(wrapped);
-      }
     },
-    [isCompactViewport, prefersReducedMotion, scrollMobileToCard, staticProgress, total]
+    [total]
   );
 
   const goPrev = useCallback(() => {
@@ -475,37 +330,6 @@ export function BusinessVerticalsCarousel({
     hasInteracted,
     total,
   ]);
-
-  const updateMobileTrackMetrics = useCallback(() => {
-    const viewport = mobileViewportRef.current;
-    const track = mobileTrackRef.current;
-    if (!viewport || !track) return;
-
-    const style = window.getComputedStyle(viewport);
-    const padLeft = parseFloat(style.paddingLeft) || 0;
-    const padRight = parseFloat(style.paddingRight) || 0;
-    const innerWidth = Math.max(0, viewport.clientWidth - padLeft - padRight);
-    const maxScroll = Math.max(0, track.scrollWidth - innerWidth);
-    setMaxMobileScroll(maxScroll);
-  }, []);
-
-  useEffect(() => {
-    const rafId = window.requestAnimationFrame(updateMobileTrackMetrics);
-    const viewport = mobileViewportRef.current;
-    let observer: ResizeObserver | null = null;
-
-    if (viewport && typeof ResizeObserver !== "undefined") {
-      observer = new ResizeObserver(updateMobileTrackMetrics);
-      observer.observe(viewport);
-    }
-    window.addEventListener("resize", updateMobileTrackMetrics);
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      observer?.disconnect();
-      window.removeEventListener("resize", updateMobileTrackMetrics);
-    };
-  }, [updateMobileTrackMetrics]);
 
   const handleDesktopPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -709,54 +533,52 @@ export function BusinessVerticalsCarousel({
         {paginationDots}
       </div>
 
-      {/* MOBILE & TABLET (< 1024px): Scroll-driven sticky horizontal staircase */}
-      <div
-        ref={mobileScrollStageRef}
-        className={cn(
-          "lg:hidden relative",
-          prefersReducedMotion ? "" : "min-h-[250vh]"
-        )}
-      >
+      {/* MOBILE & TABLET (< 1024px): Native smooth vertical sticky card stack */}
+      <div className="lg:hidden">
+        <div className="max-w-2xl flex flex-col gap-3 sm:gap-4 mb-7 sm:mb-9">
+          <p className="font-label text-label-md uppercase tracking-widest text-light-secondary">
+            WHAT WE DO
+          </p>
+          <h2 className="font-display text-display-lg-mobile lg:text-display-lg text-light-primary text-balance">
+            Connecting Markets. Creating Opportunities.
+          </h2>
+        </div>
+
         <div
-          className={cn(
-            "flex flex-col justify-center gap-6",
-            prefersReducedMotion ? "" : "sticky top-0 min-h-[100svh] py-6"
-          )}
+          data-slot="verticals-mobile-stack"
+          className="relative flex flex-col max-w-[440px] sm:max-w-[520px] mx-auto w-full"
         >
-          {headerControls}
+          {verticals.map((vertical, idx) => {
+            const stickyTop = 88 + idx * 14;
+            const isExpanded = Boolean(expandedIds[vertical.id]);
+            const isLast = idx === verticals.length - 1;
 
-          <div
-            ref={mobileViewportRef}
-            data-slot="verticals-mobile-carousel"
-            className="overflow-hidden -mx-5 px-5 sm:-mx-8 sm:px-8 pt-2 pb-12"
-            style={{ perspective: "1200px" }}
-          >
-            <motion.div
-              ref={mobileTrackRef}
-              style={{ x: mobileTrackX }}
-              className="flex items-start gap-4 sm:gap-5 will-change-transform"
-            >
-              {verticals.map((vertical, idx) => (
-                <MobileStaircaseCard
-                  key={vertical.id}
+            return (
+              <div
+                key={vertical.id}
+                data-slot="vertical-mobile-card"
+                className={cn(
+                  !isLast ? "pb-8 sm:pb-10" : "pb-0",
+                  !prefersReducedMotion && "sticky"
+                )}
+                style={{
+                  top: prefersReducedMotion ? undefined : `${stickyTop}px`,
+                  zIndex: idx + 1,
+                }}
+              >
+                <VerticalCardContent
                   vertical={vertical}
-                  idx={idx}
-                  isActive={idx === activeIndex}
-                  isExpanded={Boolean(expandedIds[vertical.id])}
+                  isActive={isExpanded || isLast}
+                  isExpanded={isExpanded}
                   onToggleExpand={() => toggleExpand(vertical.id)}
-                  progress={mobileCardProgress}
-                  prefersReducedMotion={prefersReducedMotion}
-                  onActivate={() => goToIndex(idx)}
+                  sizes="(max-width: 640px) 92vw, 520px"
+                  onActivate={() => setActiveIndex(idx)}
                   wasDraggedRef={wasDraggedRef}
-                  cardRef={(el) => {
-                    mobileCardRefs.current[idx] = el;
-                  }}
+                  prefersReducedMotion={prefersReducedMotion}
                 />
-              ))}
-            </motion.div>
-          </div>
-
-          {paginationDots}
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
