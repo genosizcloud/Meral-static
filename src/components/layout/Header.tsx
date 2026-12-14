@@ -20,17 +20,20 @@ export function Header() {
     let ticking = false;
 
     const updateScrollState = () => {
-      const currentY = window.scrollY;
+      const currentY = Math.max(0, window.scrollY);
       const lastY = lastScrollYRef.current;
       const delta = currentY - lastY;
 
       setIsScrolled(currentY > 12);
 
-      if (currentY <= 64) {
+      if (currentY <= 72) {
         setHiddenOnScroll(false);
-        lastScrollYRef.current = Math.max(0, currentY);
-      } else if (Math.abs(delta) >= 6) {
-        setHiddenOnScroll(delta > 0);
+        lastScrollYRef.current = currentY;
+      } else if (delta > 28) {
+        setHiddenOnScroll(true);
+        lastScrollYRef.current = currentY;
+      } else if (delta < -20) {
+        setHiddenOnScroll(false);
         lastScrollYRef.current = currentY;
       }
 

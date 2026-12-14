@@ -35,6 +35,7 @@ interface VerticalCardContentProps {
   sizes: string;
   priority?: boolean;
   compactText?: boolean;
+  enableHoverTilt?: boolean;
   onActivate: () => void;
   wasDraggedRef: React.MutableRefObject<boolean>;
   prefersReducedMotion: boolean | null;
@@ -50,6 +51,7 @@ function VerticalCardContent({
   sizes,
   priority = false,
   compactText = false,
+  enableHoverTilt = true,
   onActivate,
   wasDraggedRef,
   prefersReducedMotion,
@@ -64,8 +66,10 @@ function VerticalCardContent({
   const rotateY = useTransform(smoothTiltX, [-0.5, 0.5], [-5, 5]);
   const rotateX = useTransform(smoothTiltY, [-0.5, 0.5], [5, -5]);
 
+  const use3DTilt = enableHoverTilt && !prefersReducedMotion;
+
   const handleFramePointerMove = (e: PointerEvent<HTMLElement>) => {
-    if (prefersReducedMotion || e.pointerType !== "mouse" || !frameRef.current) {
+    if (!use3DTilt || e.pointerType !== "mouse" || !frameRef.current) {
       return;
     }
     const rect = frameRef.current.getBoundingClientRect();
@@ -79,7 +83,7 @@ function VerticalCardContent({
   };
 
   return (
-    <div style={{ perspective: "1200px" }} className="h-full">
+    <div style={use3DTilt ? { perspective: "1200px" } : undefined} className="h-full">
       <motion.article
         ref={frameRef}
         onPointerMove={handleFramePointerMove}
@@ -92,16 +96,17 @@ function VerticalCardContent({
           onActivate();
         }}
         style={
-          prefersReducedMotion
-            ? undefined
-            : {
+          use3DTilt
+            ? {
                 rotateX,
                 rotateY,
                 transformStyle: "preserve-3d",
               }
+            : undefined
         }
         className={cn(
-          "group border-beam-card h-full transition-shadow duration-300 will-change-transform",
+          "group border-beam-card h-full transition-shadow duration-300",
+          use3DTilt && "will-change-transform",
           isActive || isExpanded
             ? "border-beam-card-active shadow-[0_22px_48px_-14px_rgba(0,57,28,0.24),0_6px_0_0_rgba(0,57,28,0.08)]"
             : "border-beam-card-inactive shadow-[0_14px_34px_-12px_rgba(0,57,28,0.16),0_4px_0_0_rgba(0,57,28,0.06)] hover:shadow-[0_22px_46px_-14px_rgba(0,57,28,0.22),0_6px_0_0_rgba(0,57,28,0.08)]"
@@ -549,7 +554,7 @@ export function BusinessVerticalsCarousel({
           className="relative flex flex-col max-w-[440px] sm:max-w-[520px] mx-auto w-full"
         >
           {verticals.map((vertical, idx) => {
-            const stickyTop = 88 + idx * 14;
+            const stickyTop = 78 + idx * 12;
             const isExpanded = Boolean(expandedIds[vertical.id]);
             const isLast = idx === verticals.length - 1;
 
@@ -571,6 +576,7 @@ export function BusinessVerticalsCarousel({
                   isActive={isExpanded || isLast}
                   isExpanded={isExpanded}
                   onToggleExpand={() => toggleExpand(vertical.id)}
+                  enableHoverTilt={false}
                   sizes="(max-width: 640px) 92vw, 520px"
                   onActivate={() => setActiveIndex(idx)}
                   wasDraggedRef={wasDraggedRef}

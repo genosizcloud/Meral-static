@@ -349,8 +349,37 @@ export function HeroSlider() {
 
       {/* Main Left-Aligned Editorial Content — sits right below fixed header on mobile */}
       <Container className="relative z-10 pt-24 pb-5 sm:pt-28 sm:pb-6 lg:py-14 lg:my-auto">
-        <div className="max-w-xl lg:max-w-[580px] min-h-[215px] sm:min-h-[245px] lg:min-h-[300px] flex flex-col justify-start lg:justify-center">
-          <AnimatePresence mode="wait">
+        <div className="max-w-xl lg:max-w-[580px] grid items-start lg:items-center">
+          {/* Invisible grid sizers reserve exact height of tallest slide at every breakpoint so Hero never shifts layout */}
+          {HERO_SLIDES.map((slide) => (
+            <div
+              key={`sizer-${slide.id}`}
+              aria-hidden="true"
+              className="col-start-1 row-start-1 invisible pointer-events-none select-none flex flex-col gap-3.5 sm:gap-5 lg:gap-6"
+            >
+              <p className="font-label text-label-sm sm:text-label-md uppercase tracking-widest">
+                {slide.eyebrow}
+              </p>
+              <p className="font-display text-display-xl-mobile sm:text-[42px] sm:leading-[48px] lg:text-display-xl text-balance">
+                {slide.heading}
+              </p>
+              <p className="font-body text-[15px] leading-[23px] sm:text-body-lg text-pretty max-w-lg">
+                {slide.description}
+              </p>
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1.5 w-fit">
+                <span className="inline-flex items-center justify-center gap-2 rounded-md border border-transparent min-h-[42px] sm:min-h-[46px] px-4 sm:px-6 py-3 font-label text-label-lg text-[13px] sm:text-label-lg">
+                  <span>{slide.primaryCta.label}</span>
+                </span>
+                <span className="inline-flex items-center justify-center gap-2 rounded-md border border-transparent min-h-[42px] sm:min-h-[46px] px-4 sm:px-6 py-3 font-label text-label-lg text-[13px] sm:text-label-lg">
+                  <span>{slide.secondaryCta.label}</span>
+                  <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </span>
+              </div>
+            </div>
+          ))}
+
+          <div className="col-start-1 row-start-1 min-h-[215px] sm:min-h-[245px] lg:min-h-[300px] flex flex-col justify-start lg:justify-center">
+            <AnimatePresence mode="wait">
             <motion.div
               key={activeSlide.id}
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
@@ -452,6 +481,7 @@ export function HeroSlider() {
               </motion.div>
             </motion.div>
           </AnimatePresence>
+          </div>
         </div>
       </Container>
 

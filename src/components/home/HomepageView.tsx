@@ -52,7 +52,7 @@ export function HomepageView({
       {/* SECTION 2 — WHAT WE DO (#FAF7F2) */}
       <section
         id="business"
-        className="bg-light-surface py-14 sm:py-16 lg:py-24 border-b border-border-subtle overflow-x-clip"
+        className="bg-light-surface py-14 sm:py-16 lg:py-24 border-b border-border-subtle"
       >
         <Container>
           <BusinessVerticalsCarousel verticals={verticals} />

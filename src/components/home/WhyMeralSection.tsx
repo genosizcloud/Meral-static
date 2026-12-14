@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   motion,
   useMotionValue,
@@ -71,6 +71,7 @@ interface TiltCardProps {
   scrollTiltX: MotionValue<number>;
   scrollTiltZ: MotionValue<number>;
   prefersReducedMotion: boolean | null;
+  enable3DTilt: boolean;
 }
 
 function WhyMeralTiltCard({
@@ -79,6 +80,7 @@ function WhyMeralTiltCard({
   scrollTiltX,
   scrollTiltZ,
   prefersReducedMotion,
+  enable3DTilt,
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -104,20 +106,22 @@ function WhyMeralTiltCard({
   const hoverRotateY = useTransform(smoothPointerX, [-0.5, 0.5], [-5.5, 5.5]);
   const hoverRotateX = useTransform(smoothPointerY, [-0.5, 0.5], [5.5, -5.5]);
 
+  const use3D = enable3DTilt && !prefersReducedMotion;
+
   const combinedRotateX = useTransform(
     [hoverRotateX, scrollTiltX],
-    ([h, s]) => (prefersReducedMotion ? 0 : Number(h) + Number(s))
+    ([h, s]) => (use3D ? Number(h) + Number(s) : 0)
   );
   const combinedRotateY = useTransform(hoverRotateY, (h) =>
-    prefersReducedMotion ? 0 : h
+    use3D ? h : 0
   );
   const combinedRotateZ = useTransform(scrollTiltZ, (s) => {
-    if (prefersReducedMotion) return 0;
+    if (!use3D) return 0;
     return idx % 2 === 0 ? s : -s;
   });
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || e.pointerType !== "mouse" || !cardRef.current) {
+    if (!use3D || e.pointerType !== "mouse" || !cardRef.current) {
       return;
     }
     const rect = cardRef.current.getBoundingClientRect();
@@ -139,21 +143,25 @@ function WhyMeralTiltCard({
         isSecondRow ? "lg:col-span-3" : "lg:col-span-2",
         idx === 4 ? "md:col-span-2 lg:col-span-3" : ""
       )}
-      style={{ perspective: "1100px" }}
+      style={use3D ? { perspective: "1100px" } : undefined}
     >
       <motion.article
         ref={cardRef}
         onPointerEnter={() => setIsHovered(true)}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        style={{
-          rotateX: combinedRotateX,
-          rotateY: combinedRotateY,
-          rotateZ: combinedRotateZ,
-          transformStyle: "preserve-3d",
-        }}
+        style={
+          use3D
+            ? {
+                rotateX: combinedRotateX,
+                rotateY: combinedRotateY,
+                rotateZ: combinedRotateZ,
+                transformStyle: "preserve-3d",
+              }
+            : undefined
+        }
         animate={
-          prefersReducedMotion
+          !use3D
             ? undefined
             : {
                 scale: isHovered ? 1.018 : 1,
@@ -166,7 +174,8 @@ function WhyMeralTiltCard({
           "border-[1.5px] border-light-primary/80",
           "shadow-[4px_5px_0px_0px_rgba(0,57,28,0.18),0_14px_30px_-14px_rgba(0,57,28,0.14)]",
           "hover:shadow-[6px_8px_0px_0px_rgba(0,57,28,0.24),0_20px_38px_-14px_rgba(0,57,28,0.2)]",
-          "transition-shadow duration-200 will-change-transform"
+          "transition-shadow duration-200",
+          use3D && "will-change-transform"
         )}
       >
         {/* Top Framed Visual Header Band */}
@@ -221,6 +230,15 @@ function WhyMeralTiltCard({
 export function WhyMeralSection({ pillars }: WhyMeralSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
@@ -275,6 +293,7 @@ export function WhyMeralSection({ pillars }: WhyMeralSectionProps) {
                 scrollTiltX={scrollTiltX}
                 scrollTiltZ={scrollTiltZ}
                 prefersReducedMotion={prefersReducedMotion}
+                enable3DTilt={isDesktop}
               />
             ))}
           </div>
