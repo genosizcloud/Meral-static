@@ -12,7 +12,7 @@ import {
   type TouchEvent,
   type WheelEvent,
 } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { PRIMARY_NAV_ITEMS } from "@/config/navigation";
 import { SegmentedNav } from "@/components/ui/segmented-tabs";
 import { cn } from "@/lib/utils";
@@ -194,6 +194,12 @@ export function MobileNavLinks({ onNavigate }: MobileNavLinksProps) {
                 )}
               >
                 <span>{item.mobileLabel ?? item.label}</span>
+                {isSelected ? (
+                  <ArrowRight
+                    className="w-3.5 h-3.5 text-light-secondary shrink-0"
+                    aria-hidden="true"
+                  />
+                ) : null}
                 {isCurrentRoute ? (
                   <span
                     aria-hidden="true"
@@ -206,13 +212,33 @@ export function MobileNavLinks({ onNavigate }: MobileNavLinksProps) {
         </div>
       </div>
 
-      <Link
-        href="/contact"
-        onClick={onNavigate}
-        className="sm:hidden mt-1 w-full inline-flex items-center justify-center px-6 py-3 rounded-full bg-accent text-on-accent font-label text-label-lg hover:bg-light-primary transition-colors duration-200"
+      <button
+        type="button"
+        onClick={() => {
+          const target = PRIMARY_NAV_ITEMS[selectedIndex];
+          if (!target) return;
+          onNavigate();
+          router.push(target.href);
+        }}
+        className="mt-1 w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent text-on-accent font-label text-label-lg hover:bg-light-primary transition-colors duration-200 cursor-pointer"
       >
-        <span>Let&apos;s Connect</span>
-      </Link>
+        <span>
+          {PRIMARY_NAV_ITEMS[selectedIndex]?.href === "/contact"
+            ? "Let's Connect"
+            : `Open ${PRIMARY_NAV_ITEMS[selectedIndex]?.mobileLabel ?? PRIMARY_NAV_ITEMS[selectedIndex]?.label ?? "Page"}`}
+        </span>
+        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+      </button>
+
+      {PRIMARY_NAV_ITEMS[selectedIndex]?.href !== "/contact" ? (
+        <Link
+          href="/contact"
+          onClick={onNavigate}
+          className="sm:hidden text-center font-label text-label-sm text-slate-muted hover:text-light-primary transition-colors py-1"
+        >
+          Or jump to Let&apos;s Connect &rarr;
+        </Link>
+      ) : null}
     </nav>
   );
 }

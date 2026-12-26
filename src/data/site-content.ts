@@ -100,10 +100,10 @@ export const BRANDS: BrandInfo[] = [
     description:
       "Delivering authentic South Indian frozen foods—including Malabar Porotta, Vegetable Samosa, and Angamaly Mango Curry—crafted for modern international households and retail shelves.",
     image: {
-      src: "/images/banners/brand_taste_n_pick.jpg",
-      alt: "Taste n Pick frozen Indian food delicacies",
-      width: 1376,
-      height: 768,
+      src: "/images/brands/taste-n-pick-logo.png",
+      alt: "Taste 'n' Pick Foods logo",
+      width: 762,
+      height: 510,
     },
   },
   {
@@ -113,10 +113,10 @@ export const BRANDS: BrandInfo[] = [
     description:
       "Grounded in India’s agrarian heritage, Vanameya brings pure whole spices, grains, and natural food staples from trusted regional growers to international tables.",
     image: {
-      src: "/images/banners/brand_vanameya.jpg",
-      alt: "Vanameya natural Indian agricultural produce and pantry staples",
-      width: 1376,
-      height: 768,
+      src: "/images/brands/vanameya-logo.png",
+      alt: "Vanameya brand logo",
+      width: 690,
+      height: 497,
     },
   },
 ];

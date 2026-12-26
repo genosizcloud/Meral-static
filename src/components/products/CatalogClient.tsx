@@ -317,7 +317,7 @@ export function CatalogClient({ products, brands }: CatalogClientProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 items-start">
             {brands.map((brand) => (
               <BrandShowcaseCard
                 key={brand.slug}

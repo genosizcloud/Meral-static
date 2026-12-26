@@ -106,7 +106,7 @@ export function ProductCard({
             WebkitBackfaceVisibility: "hidden",
           }}
           className={cn(
-            "group relative aspect-square w-full rounded-xl sm:rounded-card overflow-hidden border border-border-subtle p-1.5 sm:p-2.5 shadow-[0_4px_18px_-6px_rgba(29,27,26,0.08)] transition-shadow duration-300 hover:shadow-[0_14px_30px_-10px_rgba(0,57,28,0.16)]",
+            "group relative aspect-square w-full rounded-xl sm:rounded-card overflow-hidden border border-border-subtle p-2 sm:p-2.5 shadow-[0_4px_18px_-6px_rgba(29,27,26,0.08)] transition-shadow duration-300 hover:shadow-[0_14px_30px_-10px_rgba(0,57,28,0.16)]",
             bgClass,
             isFlipped ? "pointer-events-none" : "pointer-events-auto"
           )}
