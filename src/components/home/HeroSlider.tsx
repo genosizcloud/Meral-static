@@ -137,7 +137,7 @@ function AnimatedStatCounter({
         },
       });
       stopAnim = () => controls.stop();
-    }, 1850);
+    }, 1150);
 
     return () => {
       window.clearTimeout(delayTimer);
@@ -314,8 +314,7 @@ export function HeroSlider() {
               src={activeSlide.image}
               alt={activeSlide.imageAlt}
               fill
-              priority
-              loading="eager"
+              priority={activeIndex === 0}
               sizes="(min-width: 1024px) 100vw, 1px"
               className={cn("object-cover", activeSlide.desktopObjectPosition)}
             />
@@ -328,21 +327,6 @@ export function HeroSlider() {
         className="hidden lg:block absolute inset-0 z-[2] pointer-events-none bg-gradient-to-r from-forest-deep/94 via-forest-deep/65 to-forest-deep/15"
         aria-hidden="true"
       />
-
-      {/* Preload remaining slides lazily after primary slide */}
-      <div className="hidden" aria-hidden="true">
-        {HERO_SLIDES.slice(1).map((slide) => (
-          <Image
-            key={`preload-${slide.id}`}
-            src={slide.image}
-            alt=""
-            width={slide.image.width}
-            height={slide.image.height}
-            sizes="100vw"
-            loading="lazy"
-          />
-        ))}
-      </div>
 
       {/* Desktop top breathing spacer */}
       <div className="hidden lg:block relative z-10 h-20" aria-hidden="true" />
@@ -520,8 +504,7 @@ export function HeroSlider() {
               src={activeSlide.image}
               alt={activeSlide.imageAlt}
               fill
-              priority
-              loading="eager"
+              priority={activeIndex === 0}
               sizes="(max-width: 1023px) 100vw, 1px"
               className={cn("object-cover", activeSlide.mobileObjectPosition)}
             />

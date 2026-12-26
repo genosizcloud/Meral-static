@@ -15,8 +15,8 @@ export function WebsitePreloader() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const fadeDelay = prefersReduced ? 220 : 1900;
-    const unmountDelay = prefersReduced ? 500 : 2400;
+    const fadeDelay = prefersReduced ? 180 : 1150;
+    const unmountDelay = prefersReduced ? 400 : 1650;
 
     const fadeTimer = window.setTimeout(() => {
       setFadingOut(true);
@@ -40,12 +40,17 @@ export function WebsitePreloader() {
       aria-label="Loading"
       aria-hidden={fadingOut}
       className={cn(
-        "moving-green-gradient fixed inset-0 z-[100] flex items-center justify-center p-12 transition-opacity duration-500 ease-surface-exit motion-reduce:duration-200",
-        fadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
+        "moving-green-gradient fixed inset-0 z-[100] flex items-center justify-center p-12 will-change-[opacity,transform] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-200",
+        fadingOut
+          ? "opacity-0 scale-[1.02] pointer-events-none"
+          : "opacity-100 scale-100"
       )}
     >
       <svg
-        className="w-44 h-44 sm:w-52 sm:h-52"
+        className={cn(
+          "w-44 h-44 sm:w-52 sm:h-52 will-change-transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          fadingOut ? "scale-95" : "scale-100"
+        )}
         viewBox="0 0 512 512"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

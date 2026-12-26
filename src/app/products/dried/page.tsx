@@ -1,21 +1,44 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
+import { JsonLd } from "@/components/common/JsonLd";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { ProductCard } from "@/components/products/ProductCard";
+import { DriedCatalogGrid } from "@/components/products/DriedCatalogGrid";
 import { contentService } from "@/lib/content-service";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Dried Products & Spices",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Dried Indian Snacks & Whole Spices Exporters — Kerala Murukku, Chips & Spices",
   description:
-    "Discover Meral Exports whole spices and agricultural produce for global trade.",
-};
+    "Export-ready Indian dried snacks (murukku, banana chips, tapioca chips, mixtures, pakkavada) and whole Kerala spices from Meral Exports in Kochi, India.",
+  path: "/products/dried",
+  image: {
+    url: "/images/categories/cat_dried_products.jpg",
+    width: 896,
+    height: 1200,
+    alt: "Meral Exports dried Indian snacks and whole spices",
+  },
+  keywords: [
+    "dried food exporters in India",
+    "Indian dried snacks exporters",
+    "Kerala banana chips exporters",
+    "whole spices exporters India",
+  ],
+});
 
 export default async function DriedProductsPage() {
   const products = await contentService.getProducts("dried");
 
   return (
-    <section className="pt-28 pb-16 lg:pt-32 lg:pb-24 bg-light-surface-container border-b border-border-subtle">
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products" },
+          { name: "Dried Products", path: "/products/dried" },
+        ])}
+      />
+      <section className="pt-28 pb-16 lg:pt-32 lg:pb-24 bg-light-surface-container border-b border-border-subtle">
       <Container className="flex flex-col gap-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <SectionHeading
@@ -29,12 +52,9 @@ export default async function DriedProductsPage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-8 items-stretch">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} surface="white" />
-          ))}
-        </div>
+        <DriedCatalogGrid products={products} />
       </Container>
     </section>
+    </>
   );
 }

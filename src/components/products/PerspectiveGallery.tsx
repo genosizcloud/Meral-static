@@ -58,11 +58,13 @@ export function PerspectiveGallery() {
   const imgRefs = useRef<Array<HTMLImageElement | null>>([]);
   const posRef = useRef(3);
   const targetRef = useRef(3);
+  const wakeRef = useRef<(() => void) | null>(null);
 
   const selectSlide = useCallback((next: number) => {
     const clamped = Math.max(0, Math.min(GALLERY_SLIDES.length - 1, next));
     setActive(clamped);
     targetRef.current = clamped;
+    wakeRef.current?.();
   }, []);
 
   useEffect(() => {
@@ -73,7 +75,14 @@ export function PerspectiveGallery() {
     let rafId = 0;
 
     const tick = () => {
-      posRef.current += (targetRef.current - posRef.current) * (reduce ? 1 : 0.1);
+      rafId = 0;
+      const diff = targetRef.current - posRef.current;
+      if (reduce || Math.abs(diff) < 0.001) {
+        posRef.current = targetRef.current;
+      } else {
+        posRef.current += diff * 0.1;
+      }
+
       const stageWidth = stageRef.current?.clientWidth || 800;
       const isCompact = stageWidth < 640;
       const w = isCompact
@@ -94,11 +103,25 @@ export function PerspectiveGallery() {
         }
       });
 
-      rafId = window.requestAnimationFrame(tick);
+      if (Math.abs(targetRef.current - posRef.current) >= 0.001) {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    const wake = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    wakeRef.current = wake;
+    wake();
+
+    window.addEventListener("resize", wake, { passive: true });
+    return () => {
+      window.removeEventListener("resize", wake);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      wakeRef.current = null;
+    };
   }, []);
 
   return (

@@ -9,7 +9,7 @@ import { Container } from "@/components/common/Container";
 import { PartnershipCTA } from "@/components/common/PartnershipCTA";
 import { PerspectiveGallery } from "@/components/products/PerspectiveGallery";
 import { ProductCard } from "@/components/products/ProductCard";
-import { FROZEN_SUBCATEGORIES } from "@/data/products";
+import { DRIED_SUBCATEGORIES, FROZEN_SUBCATEGORIES } from "@/data/products";
 import { cn } from "@/lib/utils";
 import type { BrandInfo, Product } from "@/types/content";
 
@@ -25,7 +25,7 @@ const CATALOG_TABS: TabOption<CatalogFilter>[] = [
   { value: "taste-n-pick", label: "Taste n Pick" },
   { value: "vanameya", label: "Vanameya" },
   { value: "frozen", label: "Frozen Foods" },
-  { value: "dried", label: "Spices & Produce" },
+  { value: "dried", label: "Dried & Spices" },
 ];
 
 function normalizeCategoryParam(raw: string | null): CatalogFilter {
@@ -37,6 +37,8 @@ function normalizeCategoryParam(raw: string | null): CatalogFilter {
   if (val === "vanameya") return "vanameya";
   return "all";
 }
+
+const PAGE_SIZE = 16;
 
 interface CatalogClientProps {
   products: Product[];
@@ -51,6 +53,7 @@ export function CatalogClient({ products, brands }: CatalogClientProps) {
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [flippedId, setFlippedId] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
   const rawCategory = searchParams.get("category");
   const activeFilter = normalizeCategoryParam(rawCategory);
@@ -68,6 +71,7 @@ export function CatalogClient({ products, brands }: CatalogClientProps) {
   function handleFilterChange(nextFilter: CatalogFilter) {
     setSelectedSubcategory("all");
     setFlippedId(null);
+    setVisibleCount(PAGE_SIZE);
     const params = new URLSearchParams(searchParams.toString());
     if (nextFilter === "all") {
       params.delete("category");
@@ -83,12 +87,30 @@ export function CatalogClient({ products, brands }: CatalogClientProps) {
     return product.brand === activeFilter || product.category === activeFilter;
   });
 
-  const showFrozenSubcategories =
-    activeFilter === "all" ||
-    activeFilter === "frozen" ||
-    activeFilter === "taste-n-pick";
+  const subcategoryOptions = (() => {
+    if (activeFilter === "frozen") return [...FROZEN_SUBCATEGORIES];
+    if (activeFilter === "dried") return [...DRIED_SUBCATEGORIES];
+    if (activeFilter === "taste-n-pick") {
+      return [
+        { slug: "all", label: "All Taste n Pick" },
+        ...FROZEN_SUBCATEGORIES.slice(1),
+        { slug: "dried-snacks", label: "Dried Snacks" },
+      ];
+    }
+    if (activeFilter === "all") {
+      return [
+        { slug: "all", label: "All Products" },
+        ...FROZEN_SUBCATEGORIES.slice(1),
+        { slug: "dried-snacks", label: "Dried Snacks" },
+        { slug: "spices-produce", label: "Spices & Produce" },
+      ];
+    }
+    return [];
+  })();
 
-  const effectiveSubcategory = showFrozenSubcategories
+  const showSubcategories = subcategoryOptions.length > 0;
+
+  const effectiveSubcategory = showSubcategories
     ? selectedSubcategory
     : "all";
 
@@ -136,14 +158,14 @@ export function CatalogClient({ products, brands }: CatalogClientProps) {
             />
           </div>
 
-          {showFrozenSubcategories ? (
+          {showSubcategories ? (
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div
                 className="flex flex-wrap items-center gap-2"
                 role="group"
-                aria-label="Filter frozen products by subcategory"
+                aria-label="Filter products by subcategory"
               >
-                {FROZEN_SUBCATEGORIES.map((sub) => {
+                {subcategoryOptions.map((sub) => {
                   const count =
                     sub.slug === "all"
                       ? baseFiltered.length
@@ -159,6 +181,7 @@ export function CatalogClient({ products, brands }: CatalogClientProps) {
                       onClick={() => {
                         setSelectedSubcategory(sub.slug);
                         setFlippedId(null);
+                        setVisibleCount(PAGE_SIZE);
                       }}
                       className={cn(
                         "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-label text-label-sm transition-colors duration-150 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
@@ -195,6 +218,7 @@ export function CatalogClient({ products, brands }: CatalogClientProps) {
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
                   setFlippedId(null);
+                  setVisibleCount(PAGE_SIZE);
                 }}
                 placeholder="Search products, spices, or subcategories..."
                 aria-label="Search export product portfolio"
@@ -237,26 +261,43 @@ export function CatalogClient({ products, brands }: CatalogClientProps) {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-6 lg:gap-7 items-stretch">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  variant="action"
-                  surface="white"
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  isFlipped={flippedId === product.id}
-                  onFlipToggle={() =>
-                    setFlippedId((prev) =>
-                      prev === product.id ? null : product.id
-                    )
-                  }
-                  onUnflip={() =>
-                    setFlippedId((prev) => (prev === product.id ? null : prev))
-                  }
-                />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-6 lg:gap-7 items-stretch">
+                {filteredProducts.slice(0, visibleCount).map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    variant="action"
+                    surface="white"
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    isFlipped={flippedId === product.id}
+                    onFlipToggle={() =>
+                      setFlippedId((prev) =>
+                        prev === product.id ? null : product.id
+                      )
+                    }
+                    onUnflip={() =>
+                      setFlippedId((prev) => (prev === product.id ? null : prev))
+                    }
+                  />
+                ))}
+              </div>
+
+              {visibleCount < filteredProducts.length ? (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                    className="inline-flex items-center gap-2 rounded-full border border-light-primary bg-white px-6 py-2.5 font-label text-label-md text-light-primary hover:bg-light-primary hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <span>
+                      Load More Products ({filteredProducts.length - visibleCount}{" "}
+                      remaining)
+                    </span>
+                  </button>
+                </div>
+              ) : null}
+            </>
           )}
         </Container>
       </section>

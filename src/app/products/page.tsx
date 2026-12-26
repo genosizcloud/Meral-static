@@ -4,19 +4,71 @@ import Link from "next/link";
 import { ArrowRight, Snowflake, Sun } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
+import { JsonLd } from "@/components/common/JsonLd";
 import { contentService } from "@/lib/content-service";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  type FaqItem,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Explore Our Products",
+const BUYER_FAQS: FaqItem[] = [
+  {
+    question: "What product categories does Meral Exports supply internationally?",
+    answer:
+      "Meral Exports supplies frozen South Indian specialties (meals, curries, snacks, sweets, grated coconut, tapioca, and vegetables under Taste n Pick) and dried products (68 traditional Indian dried snacks including murukku, banana chips, and mixtures, plus whole Kerala spices under Vanameya).",
+  },
+  {
+    question: "Where are Meral Exports products sourced and dispatched from?",
+    answer:
+      "Meral Exports & Imports Pvt. Ltd. is headquartered in Kochi, Kerala, India, coordinating sourcing from vetted regional growers and certified processing units with consolidation and ocean or air dispatch from Kochi's maritime port.",
+  },
+  {
+    question: "Does Meral Exports support both FCL and LCL wholesale shipments?",
+    answer:
+      "Yes. Our Kochi procurement and logistics desk coordinates consolidated Full Container Load (FCL) and Less-than-Container Load (LCL) shipments across frozen reefer and ambient dry-cargo lines for importers, wholesalers, and retail buyers.",
+  },
+  {
+    question: "How do international buyers request product specifications, samples, or an RFQ?",
+    answer:
+      "Importers and distributors can submit a wholesale inquiry through the Contact page or email procurement@meralexports.com to confirm pack formats, container availability, sample dispatches, and destination-specific export documentation.",
+  },
+];
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Indian Food Export Categories — Frozen Foods, Dried Snacks & Spices",
   description:
-    "Explore Meral Exports frozen and dried international food product categories.",
-};
+    "Explore Meral Exports' international food export categories from Kochi, Kerala: cold-chain frozen Indian foods, traditional dried snacks, and whole Kerala spices.",
+  path: "/products",
+  image: {
+    url: "/images/categories/cat_frozen_products.jpg",
+    width: 896,
+    height: 1200,
+    alt: "Meral Exports frozen and dried Indian food categories",
+  },
+  keywords: [
+    "Indian food export categories",
+    "frozen food exporters India",
+    "dried food exporters India",
+    "wholesale Indian food products",
+  ],
+});
 
 export default async function ProductsPage() {
   const categories = await contentService.getCategories();
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+          ]),
+          buildFaqJsonLd(BUYER_FAQS),
+        ]}
+      />
       {/* SECTION 1 — EDITORIAL HERO (#FAF7F2) */}
       <section className="pt-28 pb-16 lg:pt-32 lg:pb-20 bg-light-surface border-b border-border-subtle">
         <Container className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
@@ -134,7 +186,37 @@ export default async function ProductsPage() {
         </Container>
       </section>
 
-      {/* SECTION 3 — PROCUREMENT GUIDANCE BAR (#FFFFFF) */}
+      {/* SECTION 3 — BUYER FAQ FOR INTERNATIONAL IMPORTERS (#FAF7F2) */}
+      <section className="py-16 lg:py-20 bg-light-surface border-b border-border-subtle">
+        <Container className="flex flex-col gap-8">
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <p className="font-label text-label-md uppercase tracking-widest text-light-secondary">
+              International Buyer Guide
+            </p>
+            <h2 className="font-headline text-headline-lg text-light-primary">
+              Frequently Asked Sourcing &amp; Export Questions
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {BUYER_FAQS.map((faq) => (
+              <article
+                key={faq.question}
+                className="rounded-card border border-border-subtle bg-white p-6 flex flex-col gap-2.5"
+              >
+                <h3 className="font-headline text-headline-sm text-light-primary">
+                  {faq.question}
+                </h3>
+                <p className="font-body text-body-sm text-slate-muted text-pretty">
+                  {faq.answer}
+                </p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* SECTION 4 — PROCUREMENT GUIDANCE BAR (#FFFFFF) */}
       <section className="py-16 lg:py-20 bg-white border-b border-border-subtle">
         <Container className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex flex-col gap-2 max-w-2xl">

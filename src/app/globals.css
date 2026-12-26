@@ -268,7 +268,7 @@ body {
 .monogram-stroke {
   stroke-dasharray: 2100;
   stroke-dashoffset: 2100;
-  animation: writeMonogram 1.85s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  animation: writeMonogram 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes borderBeamSpin {

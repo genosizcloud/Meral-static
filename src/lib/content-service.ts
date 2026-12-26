@@ -69,6 +69,10 @@ export const contentService = {
     return BLOG_POSTS;
   },
 
+  async getBlogPostBySlug(slug: string): Promise<BlogPost | undefined> {
+    return BLOG_POSTS.find((p) => p.slug === slug);
+  },
+
   async getWhyMeralPillars(): Promise<LedgerPrinciple[]> {
     return WHY_MERAL_PILLARS;
   },

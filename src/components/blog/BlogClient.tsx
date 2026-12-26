@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
 import { Button } from "@/components/common/Button";
@@ -112,17 +113,23 @@ export function BlogClient({ posts }: BlogClientProps) {
                       {post.excerpt}
                     </p>
                   </div>
-                  <footer className="pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setActivePost(post)}
-                      className="inline-flex items-center gap-2 font-label text-label-lg text-light-primary hover:text-accent transition-colors duration-200 cursor-pointer"
+                  <footer className="pt-2 flex flex-wrap items-center justify-between gap-3">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="inline-flex items-center gap-2 font-label text-label-lg text-light-primary hover:text-accent transition-colors duration-200"
                     >
                       <span>Read Full Briefing</span>
                       <ArrowRight
                         className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                         aria-hidden="true"
                       />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setActivePost(post)}
+                      className="font-label text-label-sm text-slate-muted hover:text-light-primary underline underline-offset-4 cursor-pointer"
+                    >
+                      Quick View
                     </button>
                   </footer>
                 </div>

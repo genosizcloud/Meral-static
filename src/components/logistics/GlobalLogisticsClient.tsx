@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
@@ -9,10 +10,22 @@ import { Container } from "@/components/common/Container";
 import { useInquiryModal } from "@/components/common/InquiryModal";
 import { MarketCard } from "@/components/common/MarketCard";
 import { PartnershipCTA } from "@/components/common/PartnershipCTA";
-import { WorldMap } from "@/components/common/WorldMap";
 import { HERO_MEDIA } from "@/data/site-content";
 import { cn } from "@/lib/utils";
 import type { SupplyChainCapability, TradeMarket } from "@/types/content";
+
+const LazyWorldMap = dynamic(
+  () => import("@/components/common/WorldMap").then((mod) => mod.WorldMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        aria-label="Loading export markets map"
+        className="w-full aspect-[2/1] rounded-card border border-border-subtle bg-light-surface-container animate-pulse"
+      />
+    ),
+  }
+);
 
 type MarketFilter = "all" | "active" | "expansion";
 
@@ -111,7 +124,7 @@ export function GlobalLogisticsClient({
             />
           </div>
 
-          <WorldMap statusFilter={marketFilter} />
+          <LazyWorldMap dataset={undefined} statusFilter={marketFilter} />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
             {visibleMarkets.map((market) => (

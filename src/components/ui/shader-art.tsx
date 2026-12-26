@@ -27,7 +27,7 @@ type Env = { canvas: HTMLCanvasElement; gl: Gl; lost: (on: boolean) => void };
 type Scene = NonNullable<ReturnType<typeof buildScene>>;
 const RANGE = { intensity: [0, 1, 0.7], scale: [0.25, 4, 1], speed: [0, 4, 1] }; // min, max, default
 /** DPR cap, pixel budget, pull easing (per s), first second of flow, longest frame step (s). */
-const LIMITS = { dpr: 2, ease: 3, pixels: 2_000_000, start: 80, step: 0.1 };
+const LIMITS = { dpr: 1.25, ease: 3, pixels: 800_000, start: 80, step: 0.1 };
 const UNIFORMS = ["view", "field", "base", "accent", "ink"];
 const VERTEX = `attribute vec2 position;
 void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
@@ -307,21 +307,76 @@ export function ShaderArt({
   const base = colors?.base ?? "var(--background)";
   const accent = colors?.accent ?? "var(--primary)";
   const ink = colors?.ink ?? "var(--foreground)";
+  const liveRef = useRef<Live>({
+    accent,
+    base,
+    ink,
+    intensity,
+    interactive,
+    paused,
+    scale,
+    speed,
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const gl = canvas?.getContext("webgl", { antialias: false, depth: false });
-    const env = canvas && gl ? { canvas, gl, lost: setFallback } : null;
-    const scene = gl ? buildScene(gl) : null;
-    const field = env && new Field(env, scene);
-    fieldRef.current = field;
-    setFallback(!scene);
-    return () => field?.dispose();
+    if (!canvas) return;
+
+    let disposed = false;
+    let field: Field | null = null;
+    let idleId: number | null = null;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+
+    const initWebGL = () => {
+      if (disposed || field) return;
+      const gl = canvas.getContext("webgl", { antialias: false, depth: false });
+      const env = gl ? { canvas, gl, lost: setFallback } : null;
+      const scene = gl ? buildScene(gl) : null;
+      field = env ? new Field(env, scene) : null;
+      fieldRef.current = field;
+      setFallback(!scene);
+      if (field) {
+        field.update(liveRef.current);
+      }
+    };
+
+    const scheduleInit = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(initWebGL, { timeout: 600 });
+      } else {
+        timerId = globalThis.setTimeout(initWebGL, 50);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect();
+          scheduleInit();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+    observer.observe(canvas);
+
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== null) {
+        globalThis.clearTimeout(timerId);
+      }
+      field?.dispose();
+      fieldRef.current = null;
+    };
   }, []);
 
   useEffect(() => {
-    const live = { accent, base, ink, intensity, interactive, paused };
-    fieldRef.current?.update({ ...live, scale, speed });
+    const live = { accent, base, ink, intensity, interactive, paused, scale, speed };
+    liveRef.current = live;
+    fieldRef.current?.update(live);
   }, [accent, base, ink, intensity, interactive, paused, scale, speed]);
 
   const cssGlow = `radial-gradient(120% 90% at 20% 0%, color-mix(in oklab, ${accent} 30%, transparent), transparent 70%)`;

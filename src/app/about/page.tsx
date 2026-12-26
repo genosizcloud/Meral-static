@@ -2,16 +2,31 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { BadgeCheck, Building2, Globe, Package } from "lucide-react";
 import { Container } from "@/components/common/Container";
+import { JsonLd } from "@/components/common/JsonLd";
 import { PartnershipCTA } from "@/components/common/PartnershipCTA";
 import { HERO_MEDIA, BUYER_SEGMENTS, FACILITY_GALLERY } from "@/data/site-content";
 import { contentService } from "@/lib/content-service";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import type { OperationalPractice } from "@/types/content";
 
-export const metadata: Metadata = {
-  title: "About Us",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Meral Exports — Kochi, Kerala Food Export Partner",
   description:
-    "Learn about Meral Exports & Imports Pvt. Ltd., our agricultural provenance in Kochi, Kerala, and our transparent international trade discipline.",
-};
+    "Learn about Meral Exports & Imports Pvt. Ltd. in Kochi, Kerala—connecting Indian growers and certified food processors with global wholesale and retail buyers.",
+  path: "/about",
+  image: {
+    url: HERO_MEDIA.about.src,
+    width: HERO_MEDIA.about.width,
+    height: HERO_MEDIA.about.height,
+    alt: HERO_MEDIA.about.alt,
+  },
+  keywords: [
+    "Meral Exports",
+    "food export company in Kerala",
+    "Kochi food exporters",
+    "Indian food sourcing partner",
+  ],
+});
 
 const PRACTICE_ICONS: Record<OperationalPractice["icon"], typeof Globe> = {
   public: Globe,
@@ -28,6 +43,12 @@ export default async function AboutPage() {
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ])}
+      />
       {/* SECTION 1 — EDITORIAL HERO */}
       <section className="relative w-full min-h-[54vh] sm:min-h-[62vh] lg:min-h-[68vh] flex items-center bg-forest-deep overflow-hidden border-b border-dark-outline-variant/40">
         <Image

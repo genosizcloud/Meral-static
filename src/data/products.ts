@@ -61,6 +61,44 @@ function createFrozenProduct(item: FrozenSpecInput): Product {
   };
 }
 
+type DriedSnackSpecInput = {
+  id: string;
+  slug: string;
+  name: string;
+  src: string;
+  width?: number;
+  height?: number;
+};
+
+function createDriedSnackProduct(item: DriedSnackSpecInput): Product {
+  return {
+    id: item.id,
+    slug: item.slug,
+    name: item.name,
+    category: "dried",
+    categoryLabel: "Taste n Pick · Dried Snacks",
+    subcategory: "Dried Snacks",
+    subcategorySlug: "dried-snacks",
+    brand: "taste-n-pick",
+    brandName: "Taste n Pick",
+    shortDescription: `Export-ready ${item.name} in our Dried Snacks range, prepared for international retail and wholesale supply.`,
+    description: `Traditional South Indian ${item.name} from our Dried Snacks export portfolio, packed in moisture-barrier formats for crispness and shelf-life stability across global markets.`,
+    exportStatus: "Export Ready",
+    image: {
+      src: item.src,
+      alt: `${item.name} — Dried Snacks`,
+      width: item.width ?? 800,
+      height: item.height ?? 800,
+    },
+    specifications: {
+      origin: "Kochi, Kerala, India",
+      classification: "Dried · Dried Snacks",
+      packagingNote: "Moisture-barrier retail & bulk export packs · Pack specs confirmed on RFQ",
+    },
+    sourceAsset: `public${item.src}`,
+  };
+}
+
 export const FROZEN_SUBCATEGORIES = [
   { slug: "all", label: "All Frozen" },
   { slug: "frozen-coconut", label: "Frozen Coconut" },
@@ -70,6 +108,12 @@ export const FROZEN_SUBCATEGORIES = [
   { slug: "frozen-sweets", label: "Frozen Sweets" },
   { slug: "frozen-tapioca", label: "Frozen Tapioca" },
   { slug: "frozen-vegetables", label: "Frozen Vegetables" },
+] as const;
+
+export const DRIED_SUBCATEGORIES = [
+  { slug: "all", label: "All Dried" },
+  { slug: "dried-snacks", label: "Dried Snacks" },
+  { slug: "spices-produce", label: "Spices & Produce" },
 ] as const;
 
 export const PRODUCTS: Product[] = [
@@ -694,11 +738,423 @@ export const PRODUCTS: Product[] = [
   }),
   createFrozenProduct({
     id: "sambar-mix",
-    slug: "sambar-mix",
+    slug: "sambar-vegetable-mix",
     name: "Sambar Vegetable Mix",
     subcategory: "Frozen Vegetables",
     subcategorySlug: "frozen-vegetables",
     src: "/images/products/frozen/vegetables/sambar-mix.webp",
     sourceAsset: "public/m1/frozen-vegetables/Sambar-Mix-a354615c.png",
+  }),
+
+  // =========================================================================
+  // DRIED SNACKS
+  // =========================================================================
+  createDriedSnackProduct({
+    id: "dried-2-layer-murukku-1",
+    slug: "2-layer-murukku-1",
+    name: "2 Layer Murukku (1)",
+    src: "/images/products/dried_snacks/2 Layer Murukku (1).webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-2-layer-murukku",
+    slug: "2-layer-murukku",
+    name: "2 Layer Murukku",
+    src: "/images/products/dried_snacks/2 Layer Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-3g",
+    slug: "3g",
+    name: "3G",
+    src: "/images/products/dried_snacks/3G.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-4-layer-murukku-2",
+    slug: "4-layer-murukku-2",
+    name: "4 Layer Murukku (2)",
+    src: "/images/products/dried_snacks/4 Layer Murukku (2).webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-4-layer-murukku",
+    slug: "4-layer-murukku",
+    name: "4 Layer Murukku",
+    src: "/images/products/dried_snacks/4 Layer Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-abcd-biscuit",
+    slug: "abcd-biscuit",
+    name: "ABCD Biscuit",
+    src: "/images/products/dried_snacks/ABCDBiscuit.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-banana-chips",
+    slug: "banana-chips",
+    name: "Banana Chips",
+    src: "/images/products/dried_snacks/Banana Chips.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-beetroot-murukku",
+    slug: "beetroot-murukku",
+    name: "Beetroot Murukku",
+    src: "/images/products/dried_snacks/Beetroot Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-bhoondhi",
+    slug: "bhoondhi",
+    name: "Bhoondhi",
+    src: "/images/products/dried_snacks/Bhoondhi.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-black-ellu-pakkavada",
+    slug: "black-ellu-pakkavada",
+    name: "Black Ellu Pakkavada",
+    src: "/images/products/dried_snacks/BlackelluPakkavada.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-bombay-mixture",
+    slug: "bombay-mixture",
+    name: "Bombay Mixture",
+    src: "/images/products/dried_snacks/Bombay Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-cashew-biscuit",
+    slug: "cashew-biscuit",
+    name: "Cashew Biscuit",
+    src: "/images/products/dried_snacks/Cashew Biscuit.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-cheeda",
+    slug: "cheeda",
+    name: "Cheeda",
+    src: "/images/products/dried_snacks/Cheeda.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-chilly-malabar-murukku",
+    slug: "chilly-malabar-murukku",
+    name: "Chilly Malabar Murukku",
+    src: "/images/products/dried_snacks/Chilly Malabar Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-corn",
+    slug: "corn",
+    name: "Corn",
+    src: "/images/products/dried_snacks/Corn.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-dal-mixture",
+    slug: "dal-mixture",
+    name: "Dal Mixture",
+    src: "/images/products/dried_snacks/Dal Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-diamond-cut",
+    slug: "diamond-cut",
+    name: "Diamond Cut",
+    src: "/images/products/dried_snacks/Diamond cut.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-egg-biscuit",
+    slug: "egg-biscuit",
+    name: "Egg Biscuit",
+    src: "/images/products/dried_snacks/Egg Biscuit.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-ellu-pakkavada",
+    slug: "ellu-pakkavada",
+    name: "Ellu Pakkavada",
+    src: "/images/products/dried_snacks/Ellu Pakkavada.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-flower-murukku",
+    slug: "flower-murukku",
+    name: "Flower Murukku",
+    src: "/images/products/dried_snacks/Flower Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-gatti",
+    slug: "gatti",
+    name: "Gatti",
+    src: "/images/products/dried_snacks/Gatti.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-green-peas",
+    slug: "green-peas",
+    name: "Green Peas",
+    src: "/images/products/dried_snacks/Green peas.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-greenpeas-mixture",
+    slug: "greenpeas-mixture",
+    name: "Greenpeas Mixture",
+    src: "/images/products/dried_snacks/Greenpeas Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-jyyer-mixture",
+    slug: "jyyer-mixture",
+    name: "Jyyer Mixture",
+    src: "/images/products/dried_snacks/Jyyer Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-kara-seva",
+    slug: "kara-seva",
+    name: "Kara Seva",
+    src: "/images/products/dried_snacks/Kara seva.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-katti-pakkavada",
+    slug: "katti-pakkavada",
+    name: "Katti Pakkavada",
+    src: "/images/products/dried_snacks/KattiPakkavada.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-kurkure",
+    slug: "kurkure",
+    name: "Kurkure",
+    src: "/images/products/dried_snacks/Kurkure.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-kuzhal-murukku",
+    slug: "kuzhal-murukku",
+    name: "Kuzhal Murukku",
+    src: "/images/products/dried_snacks/Kuzhal Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-masala-murukku",
+    slug: "masala-murukku",
+    name: "Masala Murukku",
+    src: "/images/products/dried_snacks/Masala Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-mulak-mixture",
+    slug: "mulak-mixture",
+    name: "Mulak Mixture",
+    src: "/images/products/dried_snacks/Mulak Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-nice-mixture",
+    slug: "nice-mixture",
+    name: "Nice Mixture",
+    src: "/images/products/dried_snacks/Nice Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-no-6",
+    slug: "no-6",
+    name: "No.6",
+    src: "/images/products/dried_snacks/No.6.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-ola-murukku",
+    slug: "ola-murukku",
+    name: "Ola Murukku",
+    src: "/images/products/dried_snacks/Ola Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-onion-mixture-ii",
+    slug: "onion-mixture-ii",
+    name: "Onion Mixture II",
+    src: "/images/products/dried_snacks/Onion Mixture II.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-onion-mixture",
+    slug: "onion-mixture",
+    name: "Onion Mixture",
+    src: "/images/products/dried_snacks/Onion Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-onion-murukku",
+    slug: "onion-murukku",
+    name: "Onion Murukku",
+    src: "/images/products/dried_snacks/Onion Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-onion-pakkavada",
+    slug: "onion-pakkavada",
+    name: "Onion Pakkavada",
+    src: "/images/products/dried_snacks/onion pakkavada.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-payyoli-mixture",
+    slug: "payyoli-mixture",
+    name: "Payyoli Mixture",
+    src: "/images/products/dried_snacks/Payyoli Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-peanut-mixture",
+    slug: "peanut-mixture",
+    name: "Peanut Mixture",
+    src: "/images/products/dried_snacks/Peanut Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-pepper-murukku",
+    slug: "pepper-murukku",
+    name: "Pepper Murukku",
+    src: "/images/products/dried_snacks/Pepper Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-pepper-seva",
+    slug: "pepper-seva",
+    name: "Pepper Seva",
+    src: "/images/products/dried_snacks/Pepper seva.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-pongala",
+    slug: "pongala",
+    name: "Pongala",
+    src: "/images/products/dried_snacks/Pongala.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-poo-murukku",
+    slug: "poo-murukku",
+    name: "Poo Murukku",
+    src: "/images/products/dried_snacks/Poo Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-pups",
+    slug: "pups",
+    name: "Pups",
+    src: "/images/products/dried_snacks/Pups.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-ragi-murukku",
+    slug: "ragi-murukku",
+    name: "Ragi Murukku",
+    src: "/images/products/dried_snacks/Ragi Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-ragi-pakkavada",
+    slug: "ragi-pakkavada",
+    name: "Ragi Pakkavada",
+    src: "/images/products/dried_snacks/Ragi Pakkavada.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-rice-murukku",
+    slug: "rice-murukku",
+    name: "Rice Murukku",
+    src: "/images/products/dried_snacks/Rice murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-ring-murukku",
+    slug: "ring-murukku",
+    name: "Ring Murukku",
+    src: "/images/products/dried_snacks/Ring murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-rusk",
+    slug: "rusk",
+    name: "Rusk",
+    src: "/images/products/dried_snacks/Rusk.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-sand-roasted-peanut",
+    slug: "sand-roasted-peanut",
+    name: "Sand Roasted Peanut",
+    src: "/images/products/dried_snacks/Sand roasted peanut.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-seva",
+    slug: "seva",
+    name: "Seva",
+    src: "/images/products/dried_snacks/Seva.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-sliced-tapioca",
+    slug: "sliced-tapioca",
+    name: "Sliced Tapioca",
+    src: "/images/products/dried_snacks/Sliced Tapioca.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-sp-iyyer-mixture",
+    slug: "sp-iyyer-mixture",
+    name: "SP Iyyer Mixture",
+    src: "/images/products/dried_snacks/SP Iyyer Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-sp-malabar-murukku",
+    slug: "sp-malabar-murukku",
+    name: "SP Malabar Murukku",
+    src: "/images/products/dried_snacks/Sp Malabar Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-sp-ola-murukku",
+    slug: "sp-ola-murukku",
+    name: "SP Ola Murukku",
+    src: "/images/products/dried_snacks/Sp Ola Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-sp-pongala",
+    slug: "sp-pongala",
+    name: "SP Pongala",
+    src: "/images/products/dried_snacks/SP Pongala.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-spicy-2-layer-murukku",
+    slug: "spicy-2-layer-murukku",
+    name: "Spicy 2 Layer Murukku",
+    src: "/images/products/dried_snacks/Spicy 2 Layer Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-spicy-bombay-mixture",
+    slug: "spicy-bombay-mixture",
+    name: "Spicy Bombay Mixture",
+    src: "/images/products/dried_snacks/Spicy Bombay Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-spicy-chilly",
+    slug: "spicy-chilly",
+    name: "Spicy Chilly",
+    src: "/images/products/dried_snacks/Spicy Chilly.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-spicy-rice-murukku",
+    slug: "spicy-rice-murukku",
+    name: "Spicy Rice Murukku",
+    src: "/images/products/dried_snacks/Spicy Rice Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-spring-murukku",
+    slug: "spring-murukku",
+    name: "Spring Murukku",
+    src: "/images/products/dried_snacks/Spring Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-sweet-banana-chips",
+    slug: "sweet-banana-chips",
+    name: "Sweet Banana Chips",
+    src: "/images/products/dried_snacks/Sweet Banana Chips.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-tapioca-chips",
+    slug: "tapioca-chips",
+    name: "Tapioca Chips",
+    src: "/images/products/dried_snacks/Tapioca Chips.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-thundu-murukku",
+    slug: "thundu-murukku",
+    name: "Thundu Murukku",
+    src: "/images/products/dried_snacks/Thundu Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-tomato-mixture",
+    slug: "tomato-mixture",
+    name: "Tomato Mixture",
+    src: "/images/products/dried_snacks/Tomato Mixture.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-tomato-murukku-1",
+    slug: "tomato-murukku-1",
+    name: "Tomato Murukku (1)",
+    src: "/images/products/dried_snacks/Tomato Murukku (1).webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-tomato-murukku",
+    slug: "tomato-murukku",
+    name: "Tomato Murukku",
+    src: "/images/products/dried_snacks/Tomato Murukku.webp",
+  }),
+  createDriedSnackProduct({
+    id: "dried-white-pakkavada",
+    slug: "white-pakkavada",
+    name: "White Pakkavada",
+    src: "/images/products/dried_snacks/White pakkavada.webp",
   }),
 ];

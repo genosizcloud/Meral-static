@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
+import { JsonLd } from "@/components/common/JsonLd";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import {
   buildWhatsAppHref,
@@ -24,12 +25,20 @@ import { ContactRfqForm } from "@/components/contact/ContactRfqForm";
 import { ScrollToRfqButton } from "@/components/contact/ScrollToRfqButton";
 import { ShaderArt } from "@/components/ui/shader-art";
 import { SITE_CONFIG } from "@/config/site";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Meral Exports — Wholesale RFQ & Export Trade Desk",
   description:
-    "Connect with Meral Exports & Imports Pvt. Ltd. procurement, export documentation, and global trade desk in Kochi, Kerala, India.",
-};
+    "Request wholesale quotes, container availability, sample dispatches, and export documentation from Meral Exports & Imports Pvt. Ltd. in Kochi, Kerala, India.",
+  path: "/contact",
+  keywords: [
+    "contact Meral Exports",
+    "Indian food export RFQ",
+    "wholesale Indian food inquiry",
+    "Kochi food export desk",
+  ],
+});
 
 const DIRECT_CHANNELS = [
   {
@@ -91,6 +100,12 @@ const TRUST_CAPABILITIES = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact Us", path: "/contact" },
+        ])}
+      />
       {/* SECTION 1 — HERO SECTION */}
       <section className="relative overflow-hidden text-on-forest-deep border-b border-dark-outline-variant">
         <ShaderArt

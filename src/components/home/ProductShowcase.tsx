@@ -53,6 +53,7 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
 
   const isHoveredRef = useRef(false);
   const isFocusWithinRef = useRef(false);
+  const isInViewRef = useRef(true);
   const dragStateRef = useRef<{
     active: boolean;
     pointerId: number | null;
@@ -129,6 +130,18 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
   useEffect(() => {
     if (!canSlide) return;
 
+    const viewport = viewportRef.current;
+    let observer: IntersectionObserver | null = null;
+    if (viewport && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          isInViewRef.current = entries.some((e) => e.isIntersecting);
+        },
+        { rootMargin: "100px" }
+      );
+      observer.observe(viewport);
+    }
+
     let rafId = 0;
     let lastTime = 0;
 
@@ -139,7 +152,7 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
       const track = trackRef.current;
       const loopWidth = loopWidthRef.current;
 
-      if (track && loopWidth > 0) {
+      if (track && loopWidth > 0 && isInViewRef.current) {
         const shouldAutoSlide =
           !prefersReducedMotion &&
           !isUserPaused &&
@@ -173,7 +186,10 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
     };
 
     rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+    };
   }, [canSlide, flippedId, isUserPaused, prefersReducedMotion]);
 
   function handleFilterChange(next: ShowcaseFilter) {
